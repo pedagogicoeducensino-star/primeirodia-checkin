@@ -10,12 +10,13 @@
 
   <style>
     :root { --escola-laranja: #ff6b00; --escola-ouro: #d4af37; --escola-cinza-claro: #f4f5f7; --escola-cinza-escuro: #4a4a4a; }
-    body { background-color: var(--escola-cinza-claro); font-family: 'Jost', sans-serif; padding: 20px 10px; }
+    body { background-color: var(--escola-cinza-claro); font-family: 'Jost', sans-serif; padding: 20px 12px; }
     .oculto { display: none !important; }
 
     .card-ui { max-width: 1200px; margin: auto; background: #ffffff; padding: 25px; border-radius: 12px; border-top: 5px solid var(--escola-laranja); box-shadow: 0 8px 25px rgba(0,0,0,0.08); margin-bottom: 25px; }
+    .card-tabela { max-width: 1450px; }
     .card-login { max-width: 400px; margin: 15vh auto; }
-    
+
     .btn-theme-primary { background: linear-gradient(145deg, #ff8226, #e65c00); color: #fff; border: none; font-weight: 600; transition: 0.2s; }
     .btn-theme-primary:hover { transform: translateY(-2px); color: #fff; box-shadow: 0 4px 12px rgba(230, 92, 0, 0.3); }
 
@@ -25,46 +26,49 @@
 
     .form-control, .form-select { border-color: #ddd; padding: 10px 15px; border-radius: 6px; }
     .form-control:focus, .form-select:focus { border-color: var(--escola-laranja); box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15); }
-    
+
     .section-title { font-weight: 700; color: var(--escola-laranja); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 20px; font-size: 1.2rem; }
-    
-    .pergunta-box { background: #fff; border: 1px solid #ddd; padding: 12px 15px; border-radius: 8px; transition: 0.2s; height: 100%; display: flex; flex-direction: column; justify-content: space-between;}
+
+    .pergunta-box { background: #fff; border: 1px solid #ddd; padding: 12px 15px; border-radius: 8px; transition: 0.2s; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
     .pergunta-box:hover { border-color: var(--escola-laranja); box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
     .pergunta-texto { font-weight: 600; color: var(--escola-cinza-escuro); margin-bottom: 8px; display: block; font-size: 14.5px; }
-    
-    .checklist-item { background: #fff; border: 1px solid #ddd; padding: 12px 15px; border-radius: 8px; margin-bottom: 0; display: flex; align-items: center; cursor: pointer; transition: 0.2s; font-weight: 500; height: 100%;}
+
+    .checklist-item { background: #fff; border: 1px solid #ddd; padding: 12px 15px; border-radius: 8px; margin-bottom: 0; display: flex; align-items: center; cursor: pointer; transition: 0.2s; font-weight: 500; height: 100%; }
     .checklist-item:hover { border-color: var(--escola-laranja); background: #fffaf5; }
     .form-check-input { width: 20px; height: 20px; cursor: pointer; margin-right: 12px; margin-top: 0; }
     .form-check-input:checked { background-color: var(--escola-laranja); border-color: var(--escola-laranja); }
-    
+
     input[type="radio"] { width: 20px; height: 20px; cursor: pointer; vertical-align: middle; margin-top: -2px; margin-right: 5px; accent-color: var(--escola-laranja); }
-    
+
     .bloco-ocorrencia { background: #fff5eb; padding: 12px; border-radius: 6px; border-left: 3px solid var(--escola-laranja); margin-top: 10px; }
-    .aviso-cgd { color: #dc3545; font-size: 12px; font-weight: bold; margin-top: 8px; background: #fff0f0; padding: 5px 8px; border-radius: 4px; border-left: 3px solid #dc3545;}
-    .report-box { background: #f8f9fa; border: 1px dashed var(--escola-laranja); font-family: monospace; font-size: 14px; color: #333; padding: 20px; border-radius: 6px; white-space: pre-wrap; text-align: left; }
-    
-    .tabela-scroll { max-height: 520px; overflow-y: auto; }
-    .table-ui th { background-color: #f8f9fa; font-size: 13px; text-transform: uppercase; color: #555; position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
-    .btn-acao { padding: 6px 10px; font-size: 13px; margin-bottom: 5px; font-weight: bold;}
+    .aviso-cgd { color: #dc3545; font-size: 12px; font-weight: bold; margin-top: 8px; background: #fff0f0; padding: 5px 8px; border-radius: 4px; border-left: 3px solid #dc3545; }
+    .report-box { background: #f8f9fa; border: 1px dashed var(--escola-laranja); font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 14.5px; line-height: 1.6; color: #333; padding: 20px; border-radius: 8px; white-space: pre-wrap; text-align: justify; }
+
+    .tabela-scroll { max-height: 600px; overflow-y: auto; }
+    .table-ui th { background-color: #f8f9fa; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; color: #555; position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.05); white-space: nowrap; }
+    .table-ui td { vertical-align: middle; }
+    .acoes-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+    .btn-acao { padding: 5px 10px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(3px); }
-    .modal-custom { background: #fff; width: 90%; max-width: 480px; padding: 35px; border-radius: 15px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-top: 6px solid var(--escola-laranja); animation: fadeIn 0.3s ease-out; }
-    .modal-custom i { font-size: 55px; margin-bottom: 20px; }
-    .modal-custom h4 { font-weight: 700; color: #333; margin-bottom: 15px; }
-    .modal-custom p { color: #666; font-size: 16px; margin-bottom: 25px; line-height: 1.5;}
-    .modal-content { border: none; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); animation: fadeIn 0.3s ease-out;}
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(3px); padding: 15px; }
+    .modal-custom { background: #fff; width: 100%; max-width: 480px; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-top: 6px solid var(--escola-laranja); animation: fadeIn 0.3s ease-out; max-height: 90vh; overflow-y: auto; }
+    .modal-custom .icone-principal { font-size: 50px; margin-bottom: 16px; }
+    .modal-custom h4 { font-weight: 700; color: #333; margin-bottom: 14px; }
+    .modal-custom .modal-texto { color: #555; font-size: 15px; margin-bottom: 20px; line-height: 1.5; }
+    .modal-content { border: none; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); animation: fadeIn 0.3s ease-out; }
+    .preview-msg { text-align: left; max-height: 280px; overflow-y: auto; background: #f8f9fa; padding: 15px; border-radius: 8px; font-size: 13.5px; border: 1px solid #e0e0e0; white-space: pre-wrap; line-height: 1.5; color: #333; }
   </style>
 </head>
 <body>
 
-  <!-- MODAL DE ALERTAS -->
+  <!-- MODAL DE ALERTAS / RELATÓRIO / BOAS-VINDAS -->
   <div id="modalAlerta" class="modal-overlay oculto">
-    <div class="modal-custom">
-      <div id="iconeAlerta"><i class="fas fa-exclamation-circle text-warning"></i></div>
+    <div class="modal-custom" id="modalCustomBox">
+      <div id="iconeAlerta"></div>
       <h4 id="tituloAlerta">Atenção</h4>
-      <p id="textoAlerta">Mensagem de erro aqui.</p>
-      <div id="botoesAlerta" class="d-flex justify-content-center gap-3">
+      <div id="textoAlerta" class="modal-texto"></div>
+      <div id="botoesAlerta" class="d-flex flex-wrap justify-content-center gap-2">
         <button id="btnAlertaOk" class="btn btn-theme-primary px-4 py-2" onclick="fecharAlerta()">Entendi</button>
       </div>
     </div>
@@ -73,9 +77,9 @@
   <!-- TELA DE LOGIN -->
   <div id="telaLogin" class="card-ui card-login text-center">
     <i class="fas fa-id-badge mb-3" style="font-size: 50px; color: var(--escola-laranja);"></i>
-    <h4 class="fw-bold text-dark mb-4">Sistema de Check In e Triagem</h4>
+    <h4 class="fw-bold text-dark mb-4">Sistema de Check-in e Triagem</h4>
     <label class="text-start w-100 fw-bold mb-1 small text-muted">Senha de Acesso</label>
-    <input type="password" id="inputSenha" class="form-control text-center mb-4 fs-5 py-2" placeholder="Digite sua senha de acesso" onkeypress="if(event.key==='Enter') processarLogin()">
+    <input type="password" id="inputSenha" class="form-control text-center mb-4 fs-5 py-2" placeholder="Digite sua senha de acesso" onkeypress="if(event.key==='Enter') processarLogin('colaborador')">
     <div class="d-grid gap-2">
       <button class="btn btn-theme-primary py-2 fs-6" onclick="processarLogin('colaborador')"><i class="fas fa-user-edit me-2"></i> Entrar na Triagem</button>
       <button class="btn btn-dark py-2 fs-6" onclick="processarLogin('cgd')"><i class="fas fa-user-shield me-2"></i> Entrar na Área Restrita</button>
@@ -83,36 +87,47 @@
   </div>
 
   <!-- CABEÇALHO GLOBAL DO USUÁRIO LOGADO -->
-  <div id="painelUsuario" class="card-ui mb-3 p-3 d-flex justify-content-between align-items-center oculto" style="border-top: 4px solid var(--escola-cinza-escuro);">
+  <div id="painelUsuario" class="card-ui card-tabela mb-3 p-3 d-flex justify-content-between align-items-center oculto" style="border-top: 4px solid var(--escola-cinza-escuro);">
     <div>
       <h5 class="fw-bold m-0 text-dark" style="font-size: 1.1rem;"><i class="fas fa-user-circle me-2" style="color:var(--escola-laranja);"></i> <span id="lblIdentificacao"></span></h5>
     </div>
     <button class="btn btn-outline-danger px-4 fw-bold" onclick="sair()"><i class="fas fa-sign-out-alt me-1"></i> Sair do Sistema</button>
   </div>
 
-  <!-- TABELÃO DE HISTÓRICO -->
-  <div id="tabelaHistorico" class="card-ui oculto">
-    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+  <!-- TABELA DE HISTÓRICO AMPLIADA -->
+  <div id="tabelaHistorico" class="card-ui card-tabela oculto">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 border-bottom pb-3">
       <h5 class="fw-bold m-0"><i class="fas fa-history me-2"></i> Histórico das Triagens</h5>
-      <div>
-        <button class="btn btn-theme-primary fw-bold me-2" onclick="iniciarNovaTriagem()"><i class="fas fa-plus-circle me-1"></i> Nova Triagem</button>
-        <button class="btn btn-outline-secondary fw-bold" onclick="buscarHistorico()"><i class="fas fa-sync-alt me-2"></i> Atualizar Tabela</button>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-theme-primary fw-bold" onclick="iniciarNovaTriagem()"><i class="fas fa-plus-circle me-1"></i> Nova Triagem</button>
+        <button class="btn btn-outline-secondary fw-bold" onclick="buscarHistorico()"><i class="fas fa-sync-alt me-1"></i> Atualizar Tabela</button>
       </div>
     </div>
-    
+
     <div class="table-responsive tabela-scroll">
       <table class="table table-ui table-hover text-start align-middle">
-        <thead><tr><th width="12%">Data</th><th width="20%">Aluno/Colab.</th><th width="20%">Status</th><th width="25%">Relatório</th><th width="23%">Ações</th></tr></thead>
-        <tbody id="corpoTabela"><tr><td colspan="5" class="text-center py-5 text-muted"><i class="fas fa-spinner fa-spin fs-3 mb-3"></i><br>Carregando histórico...</td></tr></tbody>
+        <thead>
+          <tr>
+            <th style="width: 11%;">Data</th>
+            <th style="width: 12%;">Colaborador</th>
+            <th style="width: 22%;">Aluno</th>
+            <th style="width: 10%;">Matrícula</th>
+            <th style="width: 16%;" class="text-center">Status</th>
+            <th style="width: 29%;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabela">
+          <tr><td colspan="6" class="text-center py-5 text-muted"><i class="fas fa-spinner fa-spin fs-3 mb-3"></i><br>Carregando histórico...</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 
-  <!-- AREA DO FORMULÁRIO (WIZARD) -->
+  <!-- ÁREA DO FORMULÁRIO (WIZARD) -->
   <div id="areaColaborador" class="oculto">
     <div class="card-ui mb-3" style="padding: 15px;">
       <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
-        <h4 class="fw-bold m-0" style="color:var(--escola-cinza-escuro);"><i class="fas fa-edit text-theme me-2" style="color:var(--escola-laranja);"></i> Formulário de Triagem</h4>
+        <h4 id="tituloFormulario" class="fw-bold m-0" style="color:var(--escola-cinza-escuro);"><i class="fas fa-edit me-2" style="color:var(--escola-laranja);"></i> Formulário de Triagem</h4>
         <button class="btn btn-sm btn-secondary fw-bold" onclick="cancelarEdicao()"><i class="fas fa-arrow-left me-1"></i> Voltar à Tabela</button>
       </div>
       <div class="progress-container p-2 mb-0 border-0 shadow-none">
@@ -150,19 +165,17 @@
           </div>
           <div class="col-md-7">
             <label class="fw-bold mb-1"><i class="fab fa-whatsapp text-success"></i> WhatsApp com DDD (Para a Agenda Google)</label>
-            <div id="containerZaps">
-              <!-- Renderizado dinamicamente -->
-            </div>
+            <div id="containerZaps"></div>
           </div>
           <div class="col-md-5">
             <label class="fw-bold mb-1"><i class="fas fa-envelope text-primary"></i> E-mail do Aluno</label>
             <input type="email" id="cEmail" class="form-control form-coleta" placeholder="aluno@email.com">
           </div>
           <div class="col-md-12 mt-2">
-             <label class="checklist-item form-coleta" style="background: #e8f5e9; border-color: #c8e6c9;">
-                <input type="checkbox" id="chkAutorizacaoZap" class="form-check-input tracker form-coleta"> 
-                O aluno/responsável autoriza comunicações oficiais e salvar este número de WhatsApp na nossa base.
-             </label>
+            <label class="checklist-item form-coleta" style="background: #e8f5e9; border-color: #c8e6c9;">
+              <input type="checkbox" id="chkAutorizacaoZap" class="form-check-input tracker form-coleta">
+              O aluno/responsável autoriza comunicações oficiais e salvar este número de WhatsApp na nossa base.
+            </label>
           </div>
         </div>
         <div class="row g-3 mb-4" id="areaPerguntasDados"></div>
@@ -191,7 +204,7 @@
         </div>
         <div class="d-flex justify-content-between border-top pt-4">
           <button class="btn btn-secondary px-4 py-2 fs-6" onclick="avancarSemAlerta(2)"><i class="fas fa-chevron-left me-2"></i> Voltar</button>
-          <button class="btn btn-theme-primary px-5 py-2 fs-5" onclick="tentarAvancar(3, 4)"><i class="fas fa-robot me-2"></i> Concluir Triagem</button>
+          <button class="btn btn-theme-primary px-5 py-2 fs-5" onclick="tentarAvancar(3, 4)"><i class="fas fa-file-signature me-2"></i> Gerar Ocorrência</button>
         </div>
       </div>
 
@@ -199,10 +212,13 @@
       <div id="passo4" class="passo-form oculto text-center">
         <h4 id="tituloRelatorio" class="fw-bold mb-4"></h4>
         <div id="boxRelatorioGeral" class="oculto mb-4">
-          <p class="text-danger fw-bold mb-2 fs-6"><i class="fas fa-exclamation-triangle"></i> ATENÇÃO: Copie o relatório automático abaixo e cole na ficha do aluno no CGD.</p>
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+            <p class="text-danger fw-bold m-0 fs-6"><i class="fas fa-exclamation-triangle"></i> Copie o relatório abaixo e cole na ficha do aluno no CGD:</p>
+            <button type="button" class="btn btn-sm btn-outline-dark fw-bold" onclick="copiarTexto(relatorioFinalCompilado, this)"><i class="fas fa-copy me-1"></i> Copiar Ocorrência</button>
+          </div>
           <div id="textoRelatorioInteligente" class="report-box"></div>
         </div>
-        <div class="d-flex justify-content-center gap-3 border-top pt-4">
+        <div class="d-flex flex-wrap justify-content-center gap-3 border-top pt-4">
           <button class="btn btn-secondary px-4 py-3 fw-bold" onclick="avancarSemAlerta(3)">Voltar e Corrigir</button>
           <button id="btnEnviarFinal" class="btn btn-theme-primary px-5 py-3 fs-5" onclick="enviarProServidor()"><i class="fas fa-paper-plane me-2"></i> Salvar e Enviar Boas-Vindas</button>
         </div>
@@ -224,9 +240,9 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwcQ1NknZmyTl07nc3EHJJJoh_Tu6mAFhFYHpFr-kkHTn0jodP2b3y5DuUpyMLdn1XL/exec"; 
+    const API_URL = "https://script.google.com/macros/s/AKfycbxwJr9oBpazUxSZYU7Lg9u2M-qGqhNSj33MaCOuTvXMWbGHBf6OE_lBjigNK7FtbGeb/exec";
 
-    const LINKS_PDPC = { 
+    const LINKS_PDPC = {
       "Assistente Administrativo Plus": "https://drive.google.com/file/d/1SL5Ho6FHmd2HvjCF9MLHhNcwG2jgK3jY/view?usp=sharing",
       "Assistente Administrativo": "https://drive.google.com/file/d/1nmCLg5fWtylA0Y79_3NvTfKyyp31Dh18/view?usp=sharing",
       "Atendente de Farmácia Plus": "https://drive.google.com/file/d/1G_vcTvos9wnRMrkvcGiHTKnelDckyfgP/view?usp=sharing",
@@ -246,45 +262,105 @@
     const MENSAGEM_WHATSAPP = `✨🎓 BEM-VINDO(A) À EDUC CENTRO DE ENSINO! 🎓✨\n\nOlá, {NOME}! 🧡\n\nÉ uma grande alegria receber você na Educ Centro de Ensino!\nHoje damos início a uma nova jornada de aprendizado, crescimento e muitas conquistas. 🚀✨\n\n📌 Sua matrícula é: {MATRICULA}\n\n⚠️ ANTES DE COMEÇAR, LEIA COM ATENÇÃO AS INFORMAÇÕES IMPORTANTES ABAIXO: ⚠️\n\n1️⃣ Salve nossos números de atendimento\nAdicione estes números aos seus contatos:\n📱 (79) 8103-9888 & 📱 (79) 8172-7038\n\n2️⃣ Conheça seu contrato\nLeia atentamente o Contrato de Prestação de Serviços, entregue no momento da sua matrícula.\n\n3️⃣ Aulas práticas e direcionadas\nSeu curso contará com aulas práticas e aulas direcionadas.\n\n4️⃣ Use o uniforme completo 👕\nDurante as aulas, utilize sempre o uniforme completo da Educ.\n\n5️⃣ Precisa de ajuda? Estamos à disposição! 💬\nPor meio dos nossos canais de atendimento, você poderá tirar dúvidas e solicitar documentos.\n\n6️⃣ Não poderá comparecer à aula? Avise-nos! 📢\nCaso não possa comparecer, informe sua ausência antecipadamente.\n\n7️⃣ Atenção às aulas práticas! 💻\nVocê receberá um link para realizar o agendamento. A participação nas aulas práticas é obrigatória.\n\n8️⃣ Venha preparado(a)! 🖊️💧\nTraga sempre sua caneta e sua garrafinha de água.\n\n9️⃣ Evite o uso do celular durante as aulas 📵\nDurante as aulas, utilize-o somente quando necessário.\n\n🔎 QUER CONHECER MELHOR O SEU CURSO?\nLeia atentamente o Projeto Didático-Pedagógico do seu Curso.\n\n👉 Acesse aqui: {LINK}\n\n🧡 Conte com a Educ nessa nova jornada!`;
 
     const usuariosPermitidos = { "06082007": "Lorena", "300820092795": "Daniel", "223516": "Tysson", "30082008": "Maria Clara" };
-    const adminsPermitidos = { "1312892099": "Davi",  "031792": "Wesley Luiz", };  
+    const adminsPermitidos = { "1312892099": "Davi", "031792": "Wesley Luiz" };
 
-    let atendenteLogado = ""; let isCGD = false; let relatorioFinalCompilado = ""; let pctFinal = 0;
-    let matriculasCadastradas = []; 
+    let atendenteLogado = "";
+    let isCGD = false;
+    let relatorioFinalCompilado = "";
+    let pctFinal = 0;
+    let matriculasCadastradas = [];
+    let registrosCache = {};
+    let linhaEmEdicao = null;
+    let matriculaOriginalEdicao = "";
 
-    function verificarMatriculaDuplicada(mat) {
-      if(!mat) return;
-      if(matriculasCadastradas.includes(mat.trim())) {
-        mostrarAlertaPersonalizado("Matrícula já Cadastrada!", "O aluno com a matrícula <b>" + mat + "</b> já possui uma triagem no histórico.", "aviso");
-        document.getElementById('cMatricula').value = ""; 
-      }
-    }
+    const perguntasDados = [
+      { id: "radD1", lbl: "Nome do Aluno(a) está correto?", texto: "nome do(a) aluno(a)" },
+      { id: "radD2", lbl: "Data de Nascimento confere?", texto: "data de nascimento" },
+      { id: "radD3", lbl: "CPF do Aluno(a) está correto?", texto: "CPF do(a) aluno(a)" },
+      { id: "radD4", lbl: "Nome da Escola e Período estão corretos?", texto: "nome da escola e período" },
+      { id: "radD5", lbl: "Foi cadastrado o E-mail do Aluno(a)?", texto: "e-mail do(a) aluno(a)" },
+      { id: "radD6", lbl: "Foi cadastrado o E-mail do Responsável?", texto: "e-mail do responsável" },
+      { id: "radD7", lbl: "Foi cadastrado o Telefone do Aluno(a)?", texto: "telefone do(a) aluno(a)" },
+      { id: "radD8", lbl: "Foi cadastrado o Telefone do Responsável?", texto: "telefone do responsável" },
+      { id: "radD9", lbl: "Foi cadastrado o Telefone de Emergência?", texto: "telefone de emergência" }
+    ];
 
-    const perguntasDados = [ { id: "radD1", lbl: "Nome do Aluno(a) está correto?" }, { id: "radD2", lbl: "Data de Nascimento confere?" }, { id: "radD3", lbl: "CPF do Aluno(a) está correto?" }, { id: "radD4", lbl: "Nome da Escola e Período estão corretos?" }, { id: "radD5", lbl: "Foi cadastrado o E-mail do Aluno(a)?" }, { id: "radD6", lbl: "Foi cadastrado o E-mail do Responsável?" }, { id: "radD7", lbl: "Foi cadastrado o Telefone do Aluno(a)?" }, { id: "radD8", lbl: "Foi cadastrado o Telefone do Responsável?" }, { id: "radD9", lbl: "Foi cadastrado o Telefone de Emergência?" } ];
-    const checklistTarefas = [ { id: "chkP2", label: "Solicitar ao Aluno(a) que salve os dois números da Sala de Aula" }, { id: "chkP3", label: "Funcionário salvou os contatos do Aluno conforme Protocolo" }, { id: "chkP4", label: "Registrar a senha do Aluno(a) conforme protocolo" }, { id: "chkP5", label: "Liberar o acesso à primeira Disciplina do Aluno(a)" }, { id: "chkP6", label: "Tirar foto do Aluno(a) e inserir no sistema" }, { id: "chkP7", label: "Conduzir o Aluno(a) ao seu lugar e Orientá-la" } ];
+    const checklistTarefas = [
+      { id: "chkP2", label: "Solicitar ao Aluno(a) que salve os dois números da Sala de Aula", texto: "orientação para salvar os dois números da Sala de Aula" },
+      { id: "chkP3", label: "Funcionário salvou os contatos do Aluno conforme Protocolo", texto: "salvamento dos contatos do(a) aluno(a) conforme protocolo" },
+      { id: "chkP4", label: "Registrar a senha do Aluno(a) conforme protocolo", texto: "registro da senha do(a) aluno(a) no sistema" },
+      { id: "chkP5", label: "Liberar o acesso à primeira Disciplina do Aluno(a)", texto: "liberação do acesso à primeira disciplina" },
+      { id: "chkP6", label: "Tirar foto do Aluno(a) e inserir no sistema", texto: "registro e inserção da foto do(a) aluno(a) no sistema" },
+      { id: "chkP7", label: "Conduzir o Aluno(a) ao seu lugar e Orientá-lo(a)", texto: "condução e orientação inicial ao seu lugar em sala" }
+    ];
 
     window.onload = () => {
       let htmlDados = "";
-      perguntasDados.forEach(p => { htmlDados += `<div class="col-md-6"><div class="pergunta-box"><span class="pergunta-texto">${p.lbl}</span><div><input type="radio" name="${p.id}" class="tracker form-coleta" value="Sim" onchange="verificarNao(this)"> Sim <span class="mx-2"></span> <input type="radio" name="${p.id}" class="tracker form-coleta" value="Não" onchange="verificarNao(this)"> Não</div><div class="aviso-cgd oculto"><i class="fas fa-exclamation-triangle"></i> Faça a correção no CGD.</div></div></div>`; });
+      perguntasDados.forEach(p => {
+        htmlDados += `<div class="col-md-6"><div class="pergunta-box"><span class="pergunta-texto">${p.lbl}</span><div><input type="radio" name="${p.id}" class="tracker form-coleta" value="Sim" onchange="verificarNao(this)"> Sim <span class="mx-2"></span> <input type="radio" name="${p.id}" class="tracker form-coleta" value="Não" onchange="verificarNao(this)"> Não</div><div class="aviso-cgd oculto"><i class="fas fa-exclamation-triangle"></i> Faça a correção no CGD.</div></div></div>`;
+      });
       document.getElementById('areaPerguntasDados').innerHTML = htmlDados;
 
       let htmlCheck = "";
-      checklistTarefas.forEach(t => { htmlCheck += `<div class="col-md-6"><label class="checklist-item"><input type="checkbox" id="${t.id}" class="form-check-input tracker form-coleta"> ${t.label}</label></div>`; });
+      checklistTarefas.forEach(t => {
+        htmlCheck += `<div class="col-md-6"><label class="checklist-item"><input type="checkbox" id="${t.id}" class="form-check-input tracker form-coleta"> ${t.label}</label></div>`;
+      });
       document.getElementById('areaChecklist').innerHTML = htmlCheck;
-      
+
       document.querySelectorAll('.tracker').forEach(el => { el.addEventListener('change', calcularProgresso); });
       adicionarCampoZap();
-      
-      if(localStorage.getItem('logadoEduc') === 'true') { 
-        atendenteLogado = localStorage.getItem('nomeEduc'); 
-        isCGD = (localStorage.getItem('isCGDEduc') === 'true'); 
-        restaurarSessao(); 
+
+      if (localStorage.getItem('logadoEduc') === 'true') {
+        atendenteLogado = localStorage.getItem('nomeEduc');
+        isCGD = (localStorage.getItem('isCGDEduc') === 'true');
+        restaurarSessao();
       }
     };
 
-    function aplicarMascara(input) { let v = input.value.replace(/\D/g, ""); if (v.length > 11) v = v.slice(0, 11); if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`; if (v.length > 9) v = `${v.slice(0, 10)}-${v.slice(10)}`; input.value = v; }
-    
+    function formatarListaNatural(itens) {
+      if (itens.length === 0) return "";
+      if (itens.length === 1) return itens[0];
+      return itens.slice(0, -1).join(", ") + " e " + itens[itens.length - 1];
+    }
+
+    function gerarMensagemBoasVindas(nome, matricula, curso) {
+      let linkPdpc = LINKS_PDPC[curso] || "Link não configurado";
+      return MENSAGEM_WHATSAPP
+        .replace(/{NOME}/g, nome || "Aluno(a)")
+        .replace(/{MATRICULA}/g, matricula || "-")
+        .replace(/{LINK}/g, linkPdpc);
+    }
+
+    function copiarTexto(texto, btnEl) {
+      navigator.clipboard.writeText(texto).then(() => {
+        if (btnEl) {
+          let original = btnEl.innerHTML;
+          btnEl.innerHTML = '<i class="fas fa-check me-1"></i> Copiado!';
+          setTimeout(() => { btnEl.innerHTML = original; }, 2000);
+        }
+      });
+    }
+
+    function verificarMatriculaDuplicada(mat) {
+      if (!mat) return;
+      let matLimpa = mat.trim();
+      if (linhaEmEdicao !== null && matLimpa === matriculaOriginalEdicao) return;
+      if (matriculasCadastradas.includes(matLimpa)) {
+        mostrarAlertaPersonalizado("Matrícula já Cadastrada!", "O aluno com a matrícula <b>" + matLimpa + "</b> já possui uma triagem no histórico. Caso precise ajustar, use o botão <b>Atualizar</b> na tabela.", "aviso");
+        document.getElementById('cMatricula').value = "";
+      }
+    }
+
+    function aplicarMascara(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      if (v.length > 9) v = `${v.slice(0, 10)}-${v.slice(10)}`;
+      input.value = v;
+    }
+
     function adicionarCampoZap(numeroVal = "", tipoVal = "Aluno") {
-      let div = document.createElement("div"); 
+      let div = document.createElement("div");
       div.className = "input-group mb-2 bloco-zap";
       div.innerHTML = `
         <input type="text" class="form-control input-zap form-coleta" placeholder="(00) 0 0000-0000" oninput="aplicarMascara(this)" maxlength="16" value="${numeroVal}">
@@ -305,345 +381,676 @@
       document.getElementById("containerZaps").appendChild(div);
     }
 
-    function verificarNao(radio) { let boxAviso = radio.closest('.pergunta-box').querySelector('.aviso-cgd'); if(radio.value === 'Não') boxAviso.classList.remove('oculto'); else boxAviso.classList.add('oculto'); }
+    function verificarNao(radio) {
+      let boxAviso = radio.closest('.pergunta-box').querySelector('.aviso-cgd');
+      if (radio.value === 'Não') boxAviso.classList.remove('oculto');
+      else boxAviso.classList.add('oculto');
+    }
 
-    function mostrarAlertaPersonalizado(titulo, mensagem, tipoIcone, textoBotao = "Entendi", acaoSecundaria = null) {
-      document.getElementById('modalAlerta').classList.remove('oculto'); 
-      document.getElementById('tituloAlerta').innerText = titulo; 
+    function mostrarAlertaPersonalizado(titulo, mensagem, tipoIcone, textoBotao = "Entendi", acaoSecundaria = null, largura = "480px") {
+      document.getElementById('modalCustomBox').style.maxWidth = largura;
+      document.getElementById('modalAlerta').classList.remove('oculto');
+      document.getElementById('tituloAlerta').innerText = titulo;
       document.getElementById('textoAlerta').innerHTML = mensagem;
       let icone = document.getElementById('iconeAlerta');
-      if(tipoIcone === 'erro') icone.innerHTML = '<i class="fas fa-times-circle text-danger"></i>';
-      else if(tipoIcone === 'aviso') icone.innerHTML = '<i class="fas fa-exclamation-triangle text-warning"></i>';
-      else if(tipoIcone === 'sucesso') icone.innerHTML = '<i class="fas fa-check-circle text-success"></i>';
-      else icone.innerHTML = '<i class="fas fa-info-circle text-primary"></i>';
-      
+      if (tipoIcone === 'erro') icone.innerHTML = '<i class="fas fa-times-circle text-danger icone-principal"></i>';
+      else if (tipoIcone === 'aviso') icone.innerHTML = '<i class="fas fa-exclamation-triangle text-warning icone-principal"></i>';
+      else if (tipoIcone === 'sucesso') icone.innerHTML = '<i class="fas fa-check-circle text-success icone-principal"></i>';
+      else if (tipoIcone === 'whatsapp') icone.innerHTML = '<i class="fab fa-whatsapp text-success icone-principal"></i>';
+      else icone.innerHTML = '<i class="fas fa-info-circle text-primary icone-principal"></i>';
+
       let botoesDiv = document.getElementById('botoesAlerta');
-      if(acaoSecundaria) { botoesDiv.innerHTML = `<button class="btn btn-secondary px-4 py-2 fw-bold" onclick="fecharAlerta()">Corrigir Pendência</button><button class="btn btn-warning text-dark px-4 py-2 fw-bold" onclick="${acaoSecundaria}">Avançar assim mesmo</button>`; } 
-      else { botoesDiv.innerHTML = `<button class="btn btn-theme-primary px-4 py-2 fs-5" onclick="fecharAlerta()">${textoBotao}</button>`; }
+      if (acaoSecundaria) {
+        botoesDiv.innerHTML = `<button class="btn btn-secondary px-4 py-2 fw-bold" onclick="fecharAlerta()">Corrigir Pendência</button><button class="btn btn-warning text-dark px-4 py-2 fw-bold" onclick="${acaoSecundaria}">Avançar assim mesmo</button>`;
+      } else {
+        botoesDiv.innerHTML = `<button class="btn btn-theme-primary px-4 py-2" onclick="fecharAlerta()">${textoBotao}</button>`;
+      }
     }
 
     function mostrarConfirmacaoPersonalizada(titulo, mensagem, idLinha) {
-      document.getElementById('modalAlerta').classList.remove('oculto'); 
-      document.getElementById('tituloAlerta').innerText = titulo; document.getElementById('textoAlerta').innerHTML = mensagem;
-      document.getElementById('iconeAlerta').innerHTML = '<i class="fas fa-question-circle text-danger"></i>';
-      document.getElementById('botoesAlerta').innerHTML = `<button class="btn btn-secondary px-4 py-2 fw-bold" onclick="fecharAlerta()">Cancelar</button><button class="btn btn-danger px-4 py-2 fw-bold" onclick="executarExclusao(${idLinha})"><i class="fas fa-trash me-2"></i> Sim, Excluir</button>`;
+      document.getElementById('modalCustomBox').style.maxWidth = '480px';
+      document.getElementById('modalAlerta').classList.remove('oculto');
+      document.getElementById('tituloAlerta').innerText = titulo;
+      document.getElementById('textoAlerta').innerHTML = mensagem;
+      document.getElementById('iconeAlerta').innerHTML = '<i class="fas fa-question-circle text-danger icone-principal"></i>';
+      document.getElementById('botoesAlerta').innerHTML = `<button class="btn btn-secondary px-4 py-2 fw-bold" onclick="fecharAlerta()">Cancelar</button><button class="btn btn-danger px-4 py-2 fw-bold" onclick="executarExclusao(${idLinha})"><i class="fas fa-trash me-1"></i> Sim, Excluir</button>`;
     }
-    
-    function fecharAlerta() { document.getElementById('modalAlerta').classList.add('oculto'); }
+
+    function fecharAlerta() {
+      document.getElementById('modalAlerta').classList.add('oculto');
+      document.getElementById('modalCustomBox').style.maxWidth = '480px';
+    }
 
     function processarLogin(tipoBtn) {
       let senha = document.getElementById('inputSenha').value.trim();
-      let nomeColab = usuariosPermitidos[senha]; let nomeAdmin = adminsPermitidos[senha];
-      if(tipoBtn === 'cgd') { if(nomeAdmin) { isCGD = true; atendenteLogado = nomeAdmin; salvarSessao(); restaurarSessao(); } else mostrarAlertaPersonalizado("Acesso Negado", "Você não tem permissão para esta área.", "erro"); } 
-      else { if(nomeAdmin || nomeColab) { isCGD = false; atendenteLogado = nomeAdmin || nomeColab; salvarSessao(); restaurarSessao(); } else mostrarAlertaPersonalizado("Acesso Negado", "Senha inválida.", "erro"); }
+      let nomeColab = usuariosPermitidos[senha];
+      let nomeAdmin = adminsPermitidos[senha];
+      if (tipoBtn === 'cgd') {
+        if (nomeAdmin) { isCGD = true; atendenteLogado = nomeAdmin; salvarSessao(); restaurarSessao(); }
+        else mostrarAlertaPersonalizado("Acesso Negado", "Você não tem permissão para esta área.", "erro");
+      } else {
+        if (nomeAdmin || nomeColab) { isCGD = false; atendenteLogado = nomeAdmin || nomeColab; salvarSessao(); restaurarSessao(); }
+        else mostrarAlertaPersonalizado("Acesso Negado", "Senha inválida.", "erro");
+      }
     }
-    
-    function salvarSessao() { 
-      localStorage.setItem('logadoEduc', 'true'); 
-      localStorage.setItem('nomeEduc', atendenteLogado); 
-      localStorage.setItem('isCGDEduc', isCGD); 
+
+    function salvarSessao() {
+      localStorage.setItem('logadoEduc', 'true');
+      localStorage.setItem('nomeEduc', atendenteLogado);
+      localStorage.setItem('isCGDEduc', isCGD);
     }
-    
+
     function restaurarSessao() {
-      document.getElementById("telaLogin").classList.add("oculto"); 
-      document.getElementById("painelUsuario").classList.remove("oculto"); 
+      document.getElementById("telaLogin").classList.add("oculto");
+      document.getElementById("painelUsuario").classList.remove("oculto");
       document.getElementById("tabelaHistorico").classList.remove("oculto");
-      
-      if(isCGD) {
+
+      if (isCGD) {
         document.getElementById("lblIdentificacao").innerHTML = "Coordenação: <strong class='text-danger'>" + atendenteLogado + "</strong>";
       } else {
         document.getElementById("lblIdentificacao").innerHTML = "Colaborador(a): <strong style='color:var(--escola-laranja);'>" + atendenteLogado + "</strong>";
       }
-      
+
       buscarHistorico();
     }
-    
-    function sair() { 
-      localStorage.removeItem('logadoEduc'); 
-      localStorage.removeItem('nomeEduc'); 
-      localStorage.removeItem('isCGDEduc'); 
-      location.reload(); 
+
+    function sair() {
+      localStorage.removeItem('logadoEduc');
+      localStorage.removeItem('nomeEduc');
+      localStorage.removeItem('isCGDEduc');
+      location.reload();
     }
 
     function iniciarNovaTriagem() {
+      linhaEmEdicao = null;
+      matriculaOriginalEdicao = "";
       limparFormulario();
+      document.getElementById('tituloFormulario').innerHTML = '<i class="fas fa-edit me-2" style="color:var(--escola-laranja);"></i> Formulário de Triagem';
       document.getElementById('btnEnviarFinal').innerHTML = '<i class="fas fa-paper-plane me-2"></i> Salvar e Enviar Boas-Vindas';
       document.getElementById("tabelaHistorico").classList.add("oculto");
       document.getElementById("areaColaborador").classList.remove("oculto");
       avancarSemAlerta(1);
     }
-    
+
+    // --- NOVA FUNÇÃO: EDITAR / ATUALIZAR CHECK-IN E OCORRÊNCIA ---
+    window.editarTriagem = function(idR) {
+      let reg = registrosCache[idR];
+      if (!reg) return;
+
+      limparFormulario();
+      linhaEmEdicao = idR;
+      matriculaOriginalEdicao = reg.matricula;
+
+      document.getElementById('tituloFormulario').innerHTML = `<i class="fas fa-sync-alt me-2 text-primary"></i> Atualizar Triagem — Mat. ${reg.matricula}`;
+      document.getElementById('btnEnviarFinal').innerHTML = '<i class="fas fa-save me-2"></i> Salvar Alterações e Atualizar Ocorrência';
+
+      let d = reg.formData;
+      if (d) {
+        document.getElementById('cMatricula').value = d.cMatricula || reg.matricula || "";
+        document.getElementById('cNome').value = d.cNome || reg.nome || "";
+        document.getElementById('cCurso').value = d.cCurso || "";
+        document.getElementById('cEmail').value = d.cEmail || "";
+        document.getElementById('chkAutorizacaoZap').checked = !!d.chkAutorizacaoZap;
+
+        // Preenche WhatsApps
+        document.getElementById("containerZaps").innerHTML = "";
+        if (d.zaps && d.zaps.length > 0) {
+          d.zaps.forEach(z => adicionarCampoZap(z.numero, z.tipo));
+        } else {
+          adicionarCampoZap();
+        }
+
+        // Preenche Radios (Passo 1 e Passo 3)
+        Object.keys(d).forEach(k => {
+          if (k.startsWith("rad")) {
+            let radio = document.querySelector(`input[name="${k}"][value="${d[k]}"]`);
+            if (radio) {
+              radio.checked = true;
+              if (k.startsWith("radD")) verificarNao(radio);
+            }
+          }
+        });
+
+        // Preenche Checkboxes (Passo 2)
+        checklistTarefas.forEach(t => {
+          if (d[t.id] !== undefined) document.getElementById(t.id).checked = !!d[t.id];
+        });
+
+        // Preenche Observações de divergência (Passo 3)
+        const mapaObs = [
+          { rad: "radDia", box: "obsDia", txt: "txtObsDia" },
+          { rad: "radHorario", box: "obsHora", txt: "txtObsHora" },
+          { rad: "radPacote", box: "obsPac", txt: "txtObsPac" },
+          { rad: "radPos", box: "obsPos", txt: "txtObsPos" },
+          { rad: "radCuid", box: "obsCuid", txt: "txtObsCuid" }
+        ];
+        mapaObs.forEach(m => {
+          let isErro = d[m.rad] === "ERRO";
+          toggleBox(m.box, isErro);
+          if (isErro && d.obs && d.obs[m.txt]) {
+            document.getElementById(m.txt).value = d.obs[m.txt];
+          }
+        });
+      } else {
+        document.getElementById('cMatricula').value = reg.matricula || "";
+        document.getElementById('cNome').value = reg.nome !== "Não informado" ? reg.nome : "";
+      }
+
+      calcularProgresso();
+      document.getElementById("tabelaHistorico").classList.add("oculto");
+      document.getElementById("areaColaborador").classList.remove("oculto");
+      avancarSemAlerta(1);
+    };
+
     function cancelarEdicao() {
+      linhaEmEdicao = null;
+      matriculaOriginalEdicao = "";
       document.getElementById("areaColaborador").classList.add("oculto");
       document.getElementById("tabelaHistorico").classList.remove("oculto");
     }
 
     function limparFormulario() {
-      document.querySelectorAll('.form-coleta').forEach(i => { if(i.type === 'checkbox' || i.type === 'radio') i.checked = false; else i.value = ""; });
+      document.querySelectorAll('.form-coleta').forEach(i => {
+        if (i.type === 'checkbox' || i.type === 'radio') i.checked = false;
+        else i.value = "";
+      });
       document.querySelectorAll('.bloco-ocorrencia, .aviso-cgd').forEach(b => b.classList.add('oculto'));
-      document.getElementById("containerZaps").innerHTML = ''; adicionarCampoZap();
+      document.getElementById("containerZaps").innerHTML = '';
+      adicionarCampoZap();
       calcularProgresso();
     }
 
     function calcularProgresso() {
       let preenchidos = 0;
-      perguntasDados.forEach(p => { if(document.querySelector(`input[name="${p.id}"]:checked`)) preenchidos++; });
-      document.querySelectorAll('input[type="checkbox"].tracker:checked').forEach(() => preenchidos++);
-      ["radDia", "radHorario", "radPacote", "radPos", "radCuid"].forEach(n => { if(document.querySelector(`input[name="${n}"]:checked`)) preenchidos++; });
-      let pct = Math.round((preenchidos / 20) * 100); if(pct>100) pct=100;
-      document.getElementById('barraProgresso').style.width = pct + '%'; document.getElementById('txtProgresso').innerText = pct + '%';
+      let total = perguntasDados.length + checklistTarefas.length + 1 + 5; // 9 dados + 6 checklist + 1 autorização + 5 validações
+      perguntasDados.forEach(p => { if (document.querySelector(`input[name="${p.id}"]:checked`)) preenchidos++; });
+      if (document.getElementById('chkAutorizacaoZap').checked) preenchidos++;
+      checklistTarefas.forEach(t => { if (document.getElementById(t.id).checked) preenchidos++; });
+      ["radDia", "radHorario", "radPacote", "radPos", "radCuid"].forEach(n => { if (document.querySelector(`input[name="${n}"]:checked`)) preenchidos++; });
+      let pct = Math.min(100, Math.round((preenchidos / total) * 100));
+      document.getElementById('barraProgresso').style.width = pct + '%';
+      document.getElementById('txtProgresso').innerText = pct + '%';
     }
 
-    function toggleBox(id, mostrar) { const box = document.getElementById(id); if(mostrar) box.classList.remove('oculto'); else { box.classList.add('oculto'); box.querySelector('input').value = ""; } }
+    function toggleBox(id, mostrar) {
+      const box = document.getElementById(id);
+      if (mostrar) box.classList.remove('oculto');
+      else { box.classList.add('oculto'); box.querySelector('input').value = ""; }
+    }
 
     function tentarAvancar(atual, prox) {
-      if(atual === 1) {
-        if(!document.getElementById('cMatricula').value.trim() || !document.getElementById('cNome').value.trim() || !document.getElementById('cCurso').value) { return mostrarAlertaPersonalizado("Obrigatório", "Preencha a Matrícula, o Nome e o Curso.", "erro"); }
-        if(!document.getElementById('chkAutorizacaoZap').checked) { return mostrarAlertaPersonalizado("Obrigatório", "O aceite na autorização de comunicação por WhatsApp é obrigatório para prosseguir.", "erro"); }
-        
+      if (atual === 1) {
+        if (!document.getElementById('cMatricula').value.trim() || !document.getElementById('cNome').value.trim() || !document.getElementById('cCurso').value) {
+          return mostrarAlertaPersonalizado("Obrigatório", "Preencha a Matrícula, o Nome e o Curso.", "erro");
+        }
+        if (!document.getElementById('chkAutorizacaoZap').checked) {
+          return mostrarAlertaPersonalizado("Obrigatório", "O aceite na autorização de comunicação por WhatsApp é obrigatório para prosseguir.", "erro");
+        }
+
         let temVazio = false; let temNao = false;
-        perguntasDados.forEach(p => { let sel = document.querySelector(`input[name="${p.id}"]:checked`); if(!sel) temVazio = true; else if(sel.value === "Não") temNao = true; });
-        if(temVazio || temNao) return mostrarAlertaPersonalizado("Aviso", "Deseja avançar sem concluir a conferência de todos os dados?", "aviso", "", `fecharAlerta(); avancarSemAlerta(${prox});`);
+        perguntasDados.forEach(p => {
+          let sel = document.querySelector(`input[name="${p.id}"]:checked`);
+          if (!sel) temVazio = true;
+          else if (sel.value === "Não") temNao = true;
+        });
+        if (temVazio || temNao) return mostrarAlertaPersonalizado("Aviso", "Deseja avançar sem concluir a conferência de todos os dados?", "aviso", "", `fecharAlerta(); avancarSemAlerta(${prox});`);
       }
-      if(atual === 2) {
-        let todosCheck = true; checklistTarefas.forEach(t => { if(!document.getElementById(t.id).checked) todosCheck = false; });
-        if(!todosCheck) return mostrarAlertaPersonalizado("Etapas Pendentes", "Avançar sem concluir o protocolo de acolhimento?", "aviso", "", `fecharAlerta(); avancarSemAlerta(${prox});`);
+      if (atual === 2) {
+        let todosCheck = true;
+        checklistTarefas.forEach(t => { if (!document.getElementById(t.id).checked) todosCheck = false; });
+        if (!todosCheck) return mostrarAlertaPersonalizado("Etapas Pendentes", "Avançar sem concluir o protocolo de acolhimento?", "aviso", "", `fecharAlerta(); avancarSemAlerta(${prox});`);
       }
-      if(atual === 3) { analisarSistema(); return; }
+      if (atual === 3) { analisarSistema(); return; }
       avancarSemAlerta(prox);
     }
-    function avancarSemAlerta(prox) { document.querySelectorAll('.passo-form').forEach(p => p.classList.add('oculto')); document.getElementById('passo' + prox).classList.remove('oculto'); }
+
+    function avancarSemAlerta(prox) {
+      document.querySelectorAll('.passo-form').forEach(p => p.classList.add('oculto'));
+      document.getElementById('passo' + prox).classList.remove('oculto');
+    }
 
     function extrairRespostasFormulario() {
       let dict = { zaps: [], obs: {} };
       document.querySelectorAll('.form-coleta').forEach(el => {
-        if(el.type === 'radio') { if(el.checked) dict[el.name] = el.value; }
-        else if(el.type === 'checkbox') { dict[el.id] = el.checked; }
-        else if(!el.classList.contains('input-zap') && !el.classList.contains('tipo-zap') && el.id && el.id.startsWith("txtObs")) { dict.obs[el.id] = el.value; }
-        else if(el.id) { dict[el.id] = el.value; }
+        if (el.type === 'radio') { if (el.checked) dict[el.name] = el.value; }
+        else if (el.type === 'checkbox') { dict[el.id] = el.checked; }
+        else if (!el.classList.contains('input-zap') && !el.classList.contains('tipo-zap') && el.id && el.id.startsWith("txtObs")) { dict.obs[el.id] = el.value; }
+        else if (el.id) { dict[el.id] = el.value; }
       });
-      document.querySelectorAll('.bloco-zap').forEach(b => { 
-        let num = b.querySelector('.input-zap').value.trim(); 
-        if(num.length > 5) dict.zaps.push({ numero: num, tipo: b.querySelector('.tipo-zap').value }); 
+      document.querySelectorAll('.bloco-zap').forEach(b => {
+        let num = b.querySelector('.input-zap').value.trim();
+        if (num.length > 5) dict.zaps.push({ numero: num, tipo: b.querySelector('.tipo-zap').value });
       });
       return dict;
     }
 
+    // --- GERADOR DE OCORRÊNCIA HARMONIOSO E NATURAL ---
     function analisarSistema() {
-      let mat = document.getElementById('cMatricula').value || "[NÃO INFORMADA]";
-      let nome = document.getElementById('cNome').value || "[NÃO INFORMADO]";
-      let curso = document.getElementById('cCurso').value || "[NÃO INFORMADO]";
+      let mat = document.getElementById('cMatricula').value.trim() || "não informada";
+      let nome = document.getElementById('cNome').value.trim() || "não informado";
+      let curso = document.getElementById('cCurso').value || "não informado";
 
-      let divergenciasCad = [];
+      // 1. Conferência cadastral
+      let cadIncorretos = [];
+      let cadNaoVerificados = [];
       perguntasDados.forEach(p => {
         let sel = document.querySelector(`input[name="${p.id}"]:checked`);
-        let labelLimpo = p.lbl.replace('?', '').replace('Foi cadastrado o ', '').replace(' está correto', '').replace(' estão corretos', '').replace(' confere', '');
-        if (!sel) divergenciasCad.push(labelLimpo + " (Em Branco)");
-        else if (sel.value === "Não") divergenciasCad.push(labelLimpo);
+        if (!sel) cadNaoVerificados.push(p.texto);
+        else if (sel.value === "Não") cadIncorretos.push(p.texto);
       });
 
-      let pendenciasProt = [];
-      checklistTarefas.forEach(t => { if (!document.getElementById(t.id).checked) pendenciasProt.push(t.label); });
-
-      let divergenciasAcad = [];
-      let rDia = document.querySelector('input[name="radDia"]:checked');
-      if(!rDia) divergenciasAcad.push("Dia (Em Branco)"); else if(rDia.value === "ERRO") divergenciasAcad.push("Dia (" + document.getElementById('txtObsDia').value + ")");
-      let rHora = document.querySelector('input[name="radHorario"]:checked');
-      if(!rHora) divergenciasAcad.push("Horário (Em Branco)"); else if(rHora.value === "ERRO") divergenciasAcad.push("Horário (" + document.getElementById('txtObsHora').value + ")");
-      let rPac = document.querySelector('input[name="radPacote"]:checked');
-      if(!rPac) divergenciasAcad.push("Pacote (Em Branco)"); else if(rPac.value === "ERRO") divergenciasAcad.push("Pacote (" + document.getElementById('txtObsPac').value + ")");
-
-      let pPos = ""; let rPos = document.querySelector('input[name="radPos"]:checked');
-      if(rPos && rPos.value === "ERRO") pPos = document.getElementById('txtObsPos').value;
-      let pCuid = ""; let rCuid = document.querySelector('input[name="radCuid"]:checked');
-      if(rCuid && rCuid.value === "ERRO") pCuid = document.getElementById('txtObsCuid').value;
-
-      let txt1 = `Durante o protocolo de acolhimento do(a) aluno(a) ${nome}, matrícula ${mat}, do curso de ${curso}, foram conferidas as informações cadastrais constantes no CGD. `;
-      if(divergenciasCad.length === 0) txt1 += "Não foram identificadas divergências nos dados pessoais, escolares e contatos registrados.";
-      else txt1 += `Durante a conferência, foram identificadas divergências ou ausências no(s) seguinte(s) item(ns): ${divergenciasCad.join(", ")}. Os demais dados verificados estavam de acordo com os registros disponíveis.`;
-
-      let txt2 = "";
-      if(pendenciasProt.length === 0) txt2 = `Na sequência, os procedimentos de acolhimento foram realizados normalmente e o(a) aluno(a) foi devidamente orientado(a).`;
-      else txt2 = `Em relação aos procedimentos de acolhimento, as seguintes etapas ficaram pendentes e necessitam finalização: ${pendenciasProt.join("; ")}. As demais etapas foram concluídas.`;
-
-      let txt3 = "";
-      if(divergenciasAcad.length === 0 && !pPos && !pCuid) {
-        txt3 = `Na validação acadêmica, o dia, horário e pacote de disciplinas estavam corretos conforme o contrato. Não foram identificadas pendências relacionadas ao pós-venda nem necessidade de cuidados especiais.`;
+      let p1 = `No acolhimento inicial do(a) aluno(a) ${nome} (matrícula ${mat}), do curso de ${curso}, foi realizada a conferência cadastral no CGD. `;
+      if (cadIncorretos.length === 0 && cadNaoVerificados.length === 0) {
+        p1 += "Todos os dados pessoais, escolares e de contato encontram-se corretos e devidamente registrados.";
       } else {
-        let partes = [];
-        if(divergenciasAcad.length > 0) partes.push(`identificou-se divergência acadêmica referente a: ${divergenciasAcad.join(", ")}`);
-        else partes.push(`o dia, horário e pacote de disciplinas estavam de acordo com o contrato`);
-        if(pPos) partes.push(`foi registrada a existência de pendência de pós-venda [Detalhe: ${pPos}]`);
-        if(pCuid) partes.push(`foi identificada a necessidade de atenção especial de saúde/aprendizagem durante o acompanhamento acadêmico [Detalhe: ${pCuid}], informação que fica registrada para ciência da equipe pedagógica`);
-        txt3 = `Durante a validação de informações adicionais, ${partes.join(". Também ")}.`;
+        let frasesCad = [];
+        if (cadIncorretos.length > 0) {
+          let plural = cadIncorretos.length > 1 ? "nos seguintes campos" : "no seguinte campo";
+          frasesCad.push(`identificou-se necessidade de atualização ou preenchimento ${plural}: ${formatarListaNatural(cadIncorretos)}`);
+        }
+        if (cadNaoVerificados.length > 0) {
+          let plural = cadNaoVerificados.length > 1 ? "permaneceram sem conferência" : "permaneceu sem conferência";
+          frasesCad.push(`${formatarListaNatural(cadNaoVerificados)} ${plural}`);
+        }
+        p1 += `Durante a verificação, ${frasesCad.join("; além disso, ")}. Os demais dados conferidos estavam de acordo com os registros.`;
       }
 
-      let totalErros = divergenciasCad.length + pendenciasProt.length + divergenciasAcad.length + (pPos?1:0) + (pCuid?1:0);
-      let txtConclusao = "";
+      // 2. Protocolo de acolhimento
+      let pendenciasProt = [];
+      checklistTarefas.forEach(t => {
+        if (!document.getElementById(t.id).checked) pendenciasProt.push(t.texto);
+      });
 
-      if(totalErros === 0) {
-        txtConclusao = `O processo de triagem e acolhimento foi concluído com sucesso e sem ressalvas.`;
+      let p2 = "";
+      if (pendenciasProt.length === 0) {
+        p2 = "Todas as etapas do protocolo de acolhimento foram concluídas com êxito, garantindo a devida orientação inicial ao(à) estudante.";
+      } else if (pendenciasProt.length === checklistTarefas.length) {
+        p2 = `Quanto ao protocolo de acolhimento, as etapas previstas ainda aguardam finalização: ${formatarListaNatural(pendenciasProt)}.`;
+      } else {
+        let plural = pendenciasProt.length > 1 ? "as seguintes etapas" : "a seguinte etapa";
+        p2 = `Quanto ao protocolo de acolhimento, a maior parte dos procedimentos foi realizada, ficando pendente apenas ${plural}: ${formatarListaNatural(pendenciasProt)}.`;
+      }
+
+      // 3. Validação acadêmica, pós-venda e cuidados especiais
+      let acadOk = [];
+      let acadDivergencias = [];
+      let acadNaoConf = [];
+
+      const checarAcad = (radName, obsId, nomeCampo) => {
+        let r = document.querySelector(`input[name="${radName}"]:checked`);
+        if (!r) acadNaoConf.push(nomeCampo);
+        else if (r.value === "ERRO") {
+          let obs = document.getElementById(obsId).value.trim();
+          acadDivergencias.push(obs ? `${nomeCampo} (${obs})` : nomeCampo);
+        } else {
+          acadOk.push(nomeCampo);
+        }
+      };
+
+      checarAcad("radDia", "txtObsDia", "dia das aulas");
+      checarAcad("radHorario", "txtObsHora", "horário");
+      checarAcad("radPacote", "txtObsPac", "pacote de disciplinas");
+
+      let rPos = document.querySelector('input[name="radPos"]:checked');
+      let obsPos = document.getElementById('txtObsPos').value.trim();
+      let temPos = (rPos && rPos.value === "ERRO");
+      let posEmBranco = !rPos;
+
+      let rCuid = document.querySelector('input[name="radCuid"]:checked');
+      let obsCuid = document.getElementById('txtObsCuid').value.trim();
+      let temCuid = (rCuid && rCuid.value === "ERRO");
+      let cuidEmBranco = !rCuid;
+
+      let p3 = "";
+      if (acadDivergencias.length === 0 && acadNaoConf.length === 0 && !temPos && !temCuid && !posEmBranco && !cuidEmBranco) {
+        p3 = "Na validação acadêmica, confirmou-se que o dia das aulas, o horário e o pacote de disciplinas estão em conformidade com o contrato. Não foram identificadas pendências de pós-venda nem necessidade de cuidados especiais.";
+      } else {
+        let blocosP3 = [];
+
+        if (acadDivergencias.length === 0 && acadNaoConf.length === 0) {
+          blocosP3.push("Na validação acadêmica, o dia das aulas, o horário e o pacote de disciplinas conferem com o contrato.");
+        } else {
+          let textoAcad = "Na validação acadêmica, ";
+          if (acadDivergencias.length > 0) {
+            textoAcad += `constatou-se divergência referente a ${formatarListaNatural(acadDivergencias)}`;
+            if (acadOk.length > 0) textoAcad += `, enquanto ${formatarListaNatural(acadOk)} estava(m) de acordo com o contrato`;
+          } else {
+            textoAcad += `não foi possível confirmar ${formatarListaNatural(acadNaoConf)}`;
+          }
+          if (acadDivergencias.length > 0 && acadNaoConf.length > 0) {
+            textoAcad += `; além disso, ${formatarListaNatural(acadNaoConf)} ficou(aram) sem validação`;
+          }
+          blocosP3.push(textoAcad + ".");
+        }
+
+        if (temPos) {
+          blocosP3.push(obsPos
+            ? `Em relação ao pós-venda, há pendência registrada: ${obsPos}.`
+            : "Em relação ao pós-venda, foi sinalizada a existência de pendência para verificação.");
+        } else if (posEmBranco) {
+          blocosP3.push("A verificação de pendências de pós-venda permaneceu em aberto.");
+        }
+
+        if (temCuid) {
+          blocosP3.push(obsCuid
+            ? `Registra-se ainda, para ciência e acompanhamento da equipe pedagógica, a necessidade de cuidados especiais (saúde/aprendizagem): ${obsCuid}.`
+            : "Registra-se ainda, para ciência da equipe pedagógica, a necessidade de atenção especial de saúde ou aprendizagem.");
+        } else if (cuidEmBranco) {
+          blocosP3.push("A sinalização sobre necessidade de cuidados especiais não foi preenchida.");
+        }
+
+        if (!temPos && !posEmBranco && !temCuid && !cuidEmBranco) {
+          blocosP3.push("Não há pendências de pós-venda nem necessidade de cuidados especiais.");
+        }
+
+        p3 = blocosP3.join(" ");
+      }
+
+      // 4. Encerramento
+      let totalPendencias = cadIncorretos.length + cadNaoVerificados.length + pendenciasProt.length + acadDivergencias.length + acadNaoConf.length + (temPos ? 1 : 0) + (posEmBranco ? 1 : 0) + (temCuid ? 1 : 0) + (cuidEmBranco ? 1 : 0);
+      let p4 = "";
+
+      if (totalPendencias === 0) {
+        p4 = "Dessa forma, o processo de triagem e acolhimento foi concluído com sucesso e sem ressalvas.";
         document.getElementById('tituloRelatorio').innerHTML = '<span class="text-success"><i class="fas fa-check-circle"></i> Triagem 100% Concluída</span>';
         pctFinal = 100;
       } else {
-        txtConclusao = `O acolhimento inicial foi realizado. As divergências ou pendências identificadas neste relatório ficam devidamente registradas para verificação, acompanhamento e regularização pelos setores responsáveis.`;
+        p4 = "O acolhimento inicial foi realizado e os pontos destacados acima ficam registrados para acompanhamento e regularização pelos setores responsáveis.";
         document.getElementById('tituloRelatorio').innerHTML = '<span class="text-warning"><i class="fas fa-exclamation-triangle"></i> Atenção: Ocorrência Gerada</span>';
-        pctFinal = parseInt(document.getElementById('txtProgresso').innerText);
+        pctFinal = parseInt(document.getElementById('txtProgresso').innerText) || 0;
       }
 
-      relatorioFinalCompilado = `${txt1}\n\n${txt2}\n\n${txt3}\n\n${txtConclusao}`;
+      relatorioFinalCompilado = `${p1}\n\n${p2}\n\n${p3}\n\n${p4}`;
       document.getElementById('textoRelatorioInteligente').innerText = relatorioFinalCompilado;
       document.getElementById('boxRelatorioGeral').classList.remove('oculto');
       avancarSemAlerta(4);
     }
 
-async function enviarProServidor() {
-      let btn = document.getElementById('btnEnviarFinal'); btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...'; btn.disabled = true;
+    async function enviarProServidor() {
+      let btn = document.getElementById('btnEnviarFinal');
+      let textoOriginalBtn = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...';
+      btn.disabled = true;
+
       let formDict = extrairRespostasFormulario();
       let email = document.getElementById('cEmail').value.trim();
-      let linkPdpc = LINKS_PDPC[formDict.cCurso] || "Link não configurado";
-      let msgPronta = MENSAGEM_WHATSAPP.replace(/{NOME}/g, formDict.cNome).replace(/{MATRICULA}/g, formDict.cMatricula).replace(/{LINK}/g, linkPdpc);
-      
+      let msgPronta = gerarMensagemBoasVindas(formDict.cNome, formDict.cMatricula, formDict.cCurso);
       let strZap = formDict.zaps.map(z => z.numero + " (" + z.tipo + ")").join(" | ");
-
-      // CORREÇÃO DA LÓGICA DE STATUS: Ele checa o texto real do relatório
       let situacaoReal = relatorioFinalCompilado.includes("concluído com sucesso") ? "OK" : "COM OCORRÊNCIA";
 
-      let payload = { 
-        acao: "salvar_triagem",
+      let isEdicao = (linhaEmEdicao !== null);
+      let payload = {
+        acao: isEdicao ? "editar_triagem" : "salvar_triagem",
+        linha: linhaEmEdicao,
+        matriculaOriginal: matriculaOriginalEdicao,
         autorizaZap: formDict.chkAutorizacaoZap,
-        formData: formDict, 
-        dados: { atendente: atendenteLogado, aluno: formDict.cMatricula, nome: formDict.cNome, curso: formDict.cCurso, zap: strZap || "Pendente", email: email || "Pendente", mensagemCompleta: msgPronta, statusChecklist: pctFinal + "%", situacaoGeral: situacaoReal },
-        ocorrenciaGeral: relatorioFinalCompilado 
+        formData: formDict,
+        dados: {
+          atendente: atendenteLogado,
+          aluno: formDict.cMatricula.trim(),
+          nome: formDict.cNome.trim(),
+          curso: formDict.cCurso,
+          zap: strZap || "Pendente",
+          email: email || "Pendente",
+          mensagemCompleta: msgPronta,
+          statusChecklist: pctFinal + "%",
+          situacaoGeral: situacaoReal
+        },
+        ocorrenciaGeral: relatorioFinalCompilado
       };
 
       try {
         let response = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
         let result = await response.json();
-        if(!result.sucesso) throw new Error("Erro do script.");
-        
+        if (!result.sucesso) throw new Error(result.erro || "Erro do script.");
+
         let htmlWhats = "";
-        if(formDict.zaps.length > 0) {
-          htmlWhats += `<div class="mt-4"><p class='fw-bold text-dark mb-2'>Enviar Boas-Vindas no WhatsApp:</p>`;
+        if (formDict.zaps.length > 0) {
+          htmlWhats += `<div class="mt-3"><p class='fw-bold text-dark mb-2'>${isEdicao ? 'Reenviar Boas-Vindas no WhatsApp (opcional):' : 'Enviar Boas-Vindas no WhatsApp:'}</p>`;
           formDict.zaps.forEach(z => {
-             let numLimpo = z.numero.replace(/\D/g, ''); if(numLimpo.length <= 11) numLimpo = "55" + numLimpo;
-             // Correção de Link para o Servidor: O uso da api web não trava no ambiente Windows Server.
-             htmlWhats += `<a href="https://api.whatsapp.com/send?phone=${numLimpo}&text=${encodeURIComponent(msgPronta)}" target="_blank" class="btn btn-success d-block mb-2 shadow-sm"><i class="fab fa-whatsapp me-2"></i> Chamar ${z.numero} (${z.tipo})</a>`;
+            let numLimpo = z.numero.replace(/\D/g, '');
+            if (numLimpo.length <= 11) numLimpo = "55" + numLimpo;
+            htmlWhats += `<a href="https://api.whatsapp.com/send?phone=${numLimpo}&text=${encodeURIComponent(msgPronta)}" target="_blank" class="btn btn-success d-block mb-2 shadow-sm"><i class="fab fa-whatsapp me-2"></i> Chamar ${z.numero} (${z.tipo})</a>`;
           });
-          htmlWhats += `</div><button class="btn btn-outline-secondary w-100 mt-2 fw-bold" onclick="fecharAlerta(); cancelarEdicao(); buscarHistorico();">Voltar ao Histórico</button>`;
-        } else {
-          htmlWhats = `<button class="btn btn-theme-primary px-4 py-2 w-100 fs-5 mt-3" onclick="fecharAlerta(); cancelarEdicao(); buscarHistorico();">Voltar ao Histórico</button>`;
+          htmlWhats += `</div>`;
         }
+        htmlWhats += `<button class="btn btn-outline-secondary w-100 mt-2 fw-bold" onclick="fecharAlerta(); cancelarEdicao(); buscarHistorico();">Voltar ao Histórico</button>`;
 
-        mostrarAlertaPersonalizado("Triagem Salva com Sucesso!", htmlWhats, "sucesso", "Fechar");
-        document.getElementById('botoesAlerta').innerHTML = ""; // Limpa botao duplicado
+        mostrarAlertaPersonalizado(
+          isEdicao ? "Ocorrência Atualizada com Sucesso!" : "Triagem Salva com Sucesso!",
+          htmlWhats,
+          "sucesso",
+          "Fechar"
+        );
+        document.getElementById('botoesAlerta').innerHTML = "";
+        linhaEmEdicao = null;
+        matriculaOriginalEdicao = "";
+      } catch (e) {
+        mostrarAlertaPersonalizado("Erro de Conexão", "Não foi possível comunicar com o servidor. Tente novamente.", "erro");
+      }
 
-      } catch(e) { mostrarAlertaPersonalizado("Erro de Conexão", "Não foi possível comunicar com o servidor. Tente novamente.", "erro"); }
+      btn.innerHTML = textoOriginalBtn;
       btn.disabled = false;
     }
 
-    // --- DEVOLUTIVA NORMAL (RESOLVER OCORRÊNCIA) ---
-    window.abrirDevolutiva = function(linha) { document.getElementById('linhaAlvoDevolutiva').value = linha; document.getElementById('txtDevolutiva').value = ""; document.getElementById('modalDevolutiva').style.display = 'flex'; }
-    window.salvarDevolutiva = async function() {
-      let linha = document.getElementById('linhaAlvoDevolutiva').value; let devolutiva = document.getElementById('txtDevolutiva').value.trim();
-      if(!devolutiva) { mostrarAlertaPersonalizado("Campo Obrigatório", "Digite a resolução.", "aviso"); return; }
-      fecharModais(); document.getElementById("corpoTabela").innerHTML = `<tr><td colspan="5" class="text-center py-5"><i class="fas fa-spinner fa-spin fs-2 text-success"></i><br>Atualizando...</td></tr>`;
-      try { await fetch(API_URL, { method: 'POST', body: JSON.stringify({ acao: "atualizar_status", linha: parseInt(linha), status: "RESOLVIDO", devolutiva: devolutiva }) }); buscarHistorico(); } catch(e) { mostrarAlertaPersonalizado("Erro", "Falha de rede.", "erro"); buscarHistorico(); }
-    }
+    // --- MODAL DE BOAS-VINDAS (WHATSAPP + COPIAR) ---
+    window.mostrarBoasVindas = function(idR) {
+      let reg = registrosCache[idR];
+      if (!reg) return;
 
-    // --- EXCLUSÃO COM TRATAMENTO DE ERRO DE TIMEOUT ---
-    window.excluirTriagem = function(linha) { mostrarConfirmacaoPersonalizada("Confirmação", "Tem certeza que deseja excluir esta triagem definitivamente?", linha); }
+      let nome = reg.nome !== "Não informado" ? reg.nome : "Aluno(a)";
+      let mat = reg.matricula;
+      let curso = (reg.formData && reg.formData.cCurso) ? reg.formData.cCurso : "";
+      let zaps = (reg.formData && reg.formData.zaps) ? reg.formData.zaps : [];
+      let msgPronta = gerarMensagemBoasVindas(nome, mat, curso);
+
+      let htmlBotoesZap = "";
+      if (zaps.length > 0) {
+        htmlBotoesZap = `<div class="mb-3"><p class="fw-bold text-dark mb-2 small text-start">Enviar direto pelo WhatsApp:</p>`;
+        zaps.forEach(z => {
+          let numLimpo = z.numero.replace(/\D/g, '');
+          if (numLimpo.length <= 11) numLimpo = "55" + numLimpo;
+          htmlBotoesZap += `<a href="https://api.whatsapp.com/send?phone=${numLimpo}&text=${encodeURIComponent(msgPronta)}" target="_blank" class="btn btn-success d-block mb-2 shadow-sm fw-bold"><i class="fab fa-whatsapp me-2"></i> Chamar ${z.numero} (${z.tipo})</a>`;
+        });
+        htmlBotoesZap += `</div>`;
+      } else {
+        htmlBotoesZap = `<div class="alert alert-warning py-2 small text-start mb-3"><i class="fas fa-info-circle me-1"></i> Nenhum WhatsApp salvo neste registro. Você pode copiar a mensagem abaixo manualmente.</div>`;
+      }
+
+      let conteudoModal = `
+        ${htmlBotoesZap}
+        <p class="fw-bold text-dark mb-1 small text-start">Prévia da Mensagem:</p>
+        <div class="preview-msg" id="previewMsgZap"></div>
+      `;
+
+      mostrarAlertaPersonalizado(`Boas-Vindas — ${nome}`, conteudoModal, "whatsapp", "Fechar", null, "620px");
+      document.getElementById('previewMsgZap').innerText = msgPronta;
+
+      document.getElementById('botoesAlerta').innerHTML = `
+        <button class="btn btn-theme-primary px-4 py-2 fw-bold" id="btnCopiarZapModal"><i class="fas fa-copy me-1"></i> Copiar Mensagem</button>
+        <button class="btn btn-secondary px-4 py-2 fw-bold" onclick="fecharAlerta()">Fechar</button>
+      `;
+      document.getElementById('btnCopiarZapModal').onclick = function() { copiarTexto(msgPronta, this); };
+    };
+
+    // --- MODAL DE RELATÓRIO / OCORRÊNCIA ---
+    window.mostrarRelatorioCompleto = function(idR) {
+      let reg = registrosCache[idR];
+      if (!reg) return;
+
+      let conteudoModal = `<div class="preview-msg" id="previewRelatorioModal" style="text-align: justify;"></div>`;
+      mostrarAlertaPersonalizado(`Ocorrência — ${reg.nome} (Mat. ${reg.matricula})`, conteudoModal, "info", "Fechar", null, "680px");
+      document.getElementById('previewRelatorioModal').innerText = reg.relatorio;
+
+      document.getElementById('botoesAlerta').innerHTML = `
+        <button class="btn btn-theme-primary px-4 py-2 fw-bold" id="btnCopiarRelModal"><i class="fas fa-copy me-1"></i> Copiar Ocorrência</button>
+        <button class="btn btn-secondary px-4 py-2 fw-bold" onclick="fecharAlerta()">Fechar</button>
+      `;
+      document.getElementById('btnCopiarRelModal').onclick = function() { copiarTexto(reg.relatorio, this); };
+    };
+
+    // --- DEVOLUTIVA (RESOLVER OCORRÊNCIA) ---
+    window.abrirDevolutiva = function(linha) {
+      document.getElementById('linhaAlvoDevolutiva').value = linha;
+      document.getElementById('txtDevolutiva').value = "";
+      document.getElementById('modalDevolutiva').style.display = 'flex';
+    };
+
+    window.salvarDevolutiva = async function() {
+      let linha = document.getElementById('linhaAlvoDevolutiva').value;
+      let devolutiva = document.getElementById('txtDevolutiva').value.trim();
+      if (!devolutiva) { mostrarAlertaPersonalizado("Campo Obrigatório", "Digite a resolução.", "aviso"); return; }
+      fecharModais();
+      document.getElementById("corpoTabela").innerHTML = `<tr><td colspan="6" class="text-center py-5"><i class="fas fa-spinner fa-spin fs-2 text-success"></i><br>Atualizando...</td></tr>`;
+      try {
+        await fetch(API_URL, { method: 'POST', body: JSON.stringify({ acao: "atualizar_status", linha: parseInt(linha), status: "RESOLVIDO", devolutiva: devolutiva }) });
+        buscarHistorico();
+      } catch (e) {
+        mostrarAlertaPersonalizado("Erro", "Falha de rede.", "erro");
+        buscarHistorico();
+      }
+    };
+
+    // --- EXCLUSÃO ---
+    window.excluirTriagem = function(linha) {
+      mostrarConfirmacaoPersonalizada("Confirmação", "Tem certeza que deseja excluir esta triagem definitivamente?", linha);
+    };
+
     window.executarExclusao = async function(linha) {
-      fecharAlerta(); document.getElementById("corpoTabela").innerHTML = `<tr><td colspan="5" class="text-center py-5"><i class="fas fa-spinner fa-spin fs-2 text-danger mb-3"></i><br>Deletando registro...</td></tr>`;
+      fecharAlerta();
+      document.getElementById("corpoTabela").innerHTML = `<tr><td colspan="6" class="text-center py-5"><i class="fas fa-spinner fa-spin fs-2 text-danger mb-3"></i><br>Deletando registro...</td></tr>`;
       try {
         let resp = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ acao: "excluir_ocorrencia", linha: parseInt(linha) }) });
         let result = await resp.json();
-        if(!result.sucesso) throw new Error(result.erro);
+        if (!result.sucesso) throw new Error(result.erro);
         buscarHistorico();
-      } catch(e) { 
-        mostrarAlertaPersonalizado("Falha na Comunicação", "Ocorreu um erro. Tente novamente.", "erro"); 
-        buscarHistorico(); 
+      } catch (e) {
+        mostrarAlertaPersonalizado("Falha na Comunicação", "Ocorreu um erro. Tente novamente.", "erro");
+        buscarHistorico();
       }
+    };
+
+    window.fecharModais = function() { document.getElementById('modalDevolutiva').style.display = 'none'; };
+
+    function formatarData(dStr) {
+      if (!dStr) return "";
+      if (typeof dStr === "string" && dStr.includes("T")) {
+        let d = new Date(dStr);
+        return d.toLocaleDateString('pt-BR') + "<br><span class='small fw-normal'>" + d.toLocaleTimeString('pt-BR').substring(0, 5) + "</span>";
+      }
+      let partes = String(dStr).split(" ");
+      if (partes.length >= 2) return `${partes[0]}<br><span class="small fw-normal">${partes[1].substring(0, 5)}</span>`;
+      return dStr;
     }
 
-window.fecharModais = function() { document.getElementById('modalDevolutiva').style.display = 'none'; }
-    
-window.mostrarRelatorioCompleto = function(idR) { 
-      let txt = document.getElementById('txtOrig_'+idR).innerText; 
-      
-      // 1. Caixa de texto mais alta (max-height: 350px) e com borda sutil
-      let conteudoModal = `
-        <div style="text-align: justify; max-height: 350px; overflow-y: auto; background: #f8f9fa; padding: 15px; border-radius: 8px; font-size: 14px; border: 1px solid #e0e0e0;">
-          ${txt.replace(/\n/g, '<br>')}
-        </div>
-      `;
-
-      // Chama o modal base
-      mostrarAlertaPersonalizado("Relatório Gerado", conteudoModal, "info"); 
-      
-      // 2. Alarga a janela do modal para caber mais texto confortavelmente
-      document.querySelector('.modal-custom').style.maxWidth = '650px';
-      
-      // 3. Botões corrigidos: Forcei o tamanho do ícone para 14px para não herdar os 55px do CSS
-      let botoesDiv = document.getElementById('botoesAlerta');
-      botoesDiv.innerHTML = `
-        <button class="btn btn-theme-primary px-4 py-2 fw-bold" style="font-size: 14px;" onclick="navigator.clipboard.writeText(document.getElementById('txtOrig_${idR}').innerText); this.innerHTML='<i class=\\'fas fa-check\\' style=\\'font-size: 14px; margin-bottom: 0;\\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\\'fas fa-copy\\' style=\\'font-size: 14px; margin-bottom: 0;\\'></i> Copiar', 2000);">
-          <i class="fas fa-copy" style="font-size: 14px; margin-bottom: 0;"></i> Copiar
-        </button>
-        <button class="btn btn-secondary px-4 py-2 fw-bold" style="font-size: 14px;" onclick="fecharAlerta(); document.querySelector('.modal-custom').style.maxWidth = '480px';">
-          Fechar
-        </button>
-      `;
+    function extrairNomeSeguro(linha, formData) {
+      if (formData && formData.cNome) return formData.cNome;
+      if (linha[7] && String(linha[7]).trim() !== "") return String(linha[7]).trim();
+      let rel = String(linha[3] || "");
+      let match = rel.match(/aluno\(a\)\s+([^,(]+)/i);
+      if (match && match[1]) return match[1].trim();
+      return "Não informado";
     }
 
-    function formatarData(dStr) { if(!dStr) return ""; if(dStr.includes("T")) { let d = new Date(dStr); return d.toLocaleDateString('pt-BR') + " " + d.toLocaleTimeString('pt-BR').substring(0,5); } return dStr; }
-    
-    // --- ATUALIZAÇÃO DA TABELA ---
+    // --- CARREGAMENTO DA TABELA ---
     async function buscarHistorico() {
-      const tbody = document.getElementById("corpoTabela"); tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center"><i class="fas fa-spinner fa-spin fs-2 text-warning mb-3"></i><br>Carregando registros...</td></tr>`;
+      const tbody = document.getElementById("corpoTabela");
+      tbody.innerHTML = `<tr><td colspan="6" class="py-5 text-center"><i class="fas fa-spinner fa-spin fs-2 text-warning mb-3"></i><br>Carregando registros...</td></tr>`;
+
       try {
         let response = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ acao: "buscar_ocorrencias" }) });
         let res = await response.json();
+
         if (res.sucesso && res.dados.length > 0) {
-          
-          // Alimenta o array de matriculas para bloquear duplicados
           matriculasCadastradas = res.dados.map(r => r[1] ? r[1].toString().trim() : "");
-          
+          registrosCache = {};
+
           let html = "";
           res.dados.reverse().forEach(linha => {
-            
-            // CORREÇÃO BLINDADA: Agora ele puxa o ID da linha lendo sempre a última posição, 
-            // não importa se tem 7, 8 ou 50 colunas no Apps Script!
-            let idR = linha[linha.length - 1]; 
-            let txtOriginal = linha[3]; 
-            let atendOriginal = linha[2];
-            
-            let isPerfeita = txtOriginal.includes("concluído com sucesso");
+            let idR = linha[linha.length - 1];
+            let matricula = linha[1] ? String(linha[1]).trim() : "-";
+            let atendOriginal = linha[2] || "-";
+            let txtOriginal = String(linha[3] || "");
+            let statusCGD = linha[4] || "";
+            let devolutiva = linha[5] || "";
+
+            let formData = null;
+            if (linha[6]) {
+              try { formData = JSON.parse(linha[6]); } catch (e) { formData = null; }
+            }
+
+            let nomeAluno = extrairNomeSeguro(linha, formData);
+            let cursoAluno = (formData && formData.cCurso) ? formData.cCurso : "";
+
+            registrosCache[idR] = {
+              id: idR,
+              data: linha[0],
+              matricula: matricula,
+              nome: nomeAluno,
+              curso: cursoAluno,
+              atendente: atendOriginal,
+              relatorio: txtOriginal,
+              status: statusCGD,
+              devolutiva: devolutiva,
+              formData: formData
+            };
+
+            let isPerfeita = txtOriginal.includes("concluído com sucesso") || txtOriginal.includes("concluídos com sucesso");
             let badge = "";
             if (isPerfeita) badge = `<span class="badge bg-success px-3 py-2 shadow-sm"><i class="fas fa-check me-1"></i> 100% OK</span>`;
-            else if (linha[4] === "PENDENTE") badge = `<span class="badge bg-danger px-3 py-2 shadow-sm"><i class="fas fa-clock me-1"></i> PENDENTE</span>`;
+            else if (statusCGD === "PENDENTE") badge = `<span class="badge bg-danger px-3 py-2 shadow-sm"><i class="fas fa-clock me-1"></i> PENDENTE</span>`;
             else badge = `<span class="badge bg-success px-3 py-2 shadow-sm"><i class="fas fa-check-double me-1"></i> RESOLVIDO</span>`;
-            let dev = linha[5] ? `<div class="bg-success text-white p-2 rounded mt-2 shadow-sm" style="font-size:12px; white-space: pre-wrap;"><i class="fas fa-check-circle me-1"></i> ${linha[5]}</div>` : '';
-            
-            // --- REGRA DE SEGURANÇA (Apenas Resolver e Excluir) ---
-            let botoesAcao = ``;
-            if(isCGD || atendOriginal === atendenteLogado) {
-               botoesAcao = `<div class="d-flex flex-column gap-2">
-                 ${(linha[4] === "PENDENTE" && !isPerfeita) ? `<button class="btn btn-sm btn-success btn-acao shadow-sm" onclick="abrirDevolutiva(${idR})">Resolver</button>` : ''}
-                 <button class="btn btn-sm btn-outline-danger btn-acao shadow-sm" onclick="excluirTriagem(${idR})">Excluir</button>
-               </div>`;
-            } else { botoesAcao = `<span class="text-muted small fw-bold"><i class="fas fa-lock me-1"></i> Sem permissão</span>`; }
-            
-            html += `<tr class="align-middle border-bottom">
-              <td class="text-muted fw-bold" style="font-size:14px;">${formatarData(linha[0])}</td>
-              <td><span class="fw-bold d-block text-dark" style="font-size: 15px;">MAT: ${linha[1]}</span><span class="small text-muted"><i class="fas fa-user me-1"></i> ${atendOriginal}</span></td>
-              <td class="text-center">${badge}${dev}</td>
-              <td class="text-center"><div id="txtOrig_${idR}" style="display:none;">${txtOriginal}</div><button class="btn btn-sm btn-secondary shadow-sm" onclick="mostrarRelatorioCompleto(${idR})"><i class="fas fa-file-alt"></i> Relatório</button></td>
-              <td class="text-center">${botoesAcao}</td></tr>`;
+
+            let devHtml = devolutiva ? `<div class="bg-success text-white p-2 rounded mt-2 shadow-sm text-start" style="font-size:12px; white-space: pre-wrap;"><i class="fas fa-check-circle me-1"></i> ${devolutiva}</div>` : '';
+
+            let podeGerenciar = (isCGD || atendOriginal === atendenteLogado);
+
+            let botoesAcao = `
+              <div class="acoes-grid">
+                <button class="btn btn-sm btn-secondary btn-acao shadow-sm" onclick="mostrarRelatorioCompleto(${idR})" title="Visualizar e copiar ocorrência">
+                  <i class="fas fa-file-alt"></i> Ocorrência
+                </button>
+                <button class="btn btn-sm btn-success btn-acao shadow-sm" onclick="mostrarBoasVindas(${idR})" title="Reenviar ou copiar mensagem de boas-vindas">
+                  <i class="fab fa-whatsapp"></i> Boas-Vindas
+                </button>
+                ${podeGerenciar ? `
+                  <button class="btn btn-sm btn-primary btn-acao shadow-sm" onclick="editarTriagem(${idR})" title="Editar check-in e atualizar ocorrência">
+                    <i class="fas fa-sync-alt"></i> Atualizar
+                  </button>
+                  ${(statusCGD === "PENDENTE" && !isPerfeita) ? `
+                    <button class="btn btn-sm btn-outline-success btn-acao shadow-sm" onclick="abrirDevolutiva(${idR})" title="Marcar pendência como resolvida">
+                      <i class="fas fa-check-double"></i> Resolver
+                    </button>
+                  ` : ''}
+                  <button class="btn btn-sm btn-outline-danger btn-acao shadow-sm" onclick="excluirTriagem(${idR})" title="Excluir registro">
+                    <i class="fas fa-trash"></i> Excluir
+                  </button>
+                ` : ''}
+              </div>
+            `;
+
+            html += `
+              <tr class="border-bottom">
+                <td class="text-muted fw-bold" style="font-size:13.5px;">${formatarData(linha[0])}</td>
+                <td><span class="fw-semibold text-dark"><i class="fas fa-user-tie me-1 text-muted"></i> ${atendOriginal}</span></td>
+                <td>
+                  <span class="fw-bold d-block text-dark" style="font-size: 15px;">${nomeAluno}</span>
+                  ${cursoAluno ? `<span class="small text-muted">${cursoAluno}</span>` : ''}
+                </td>
+                <td><span class="badge bg-light text-dark border fw-bold px-2 py-1" style="font-size: 13.5px;">${matricula}</span></td>
+                <td class="text-center">${badge}${devHtml}</td>
+                <td>${botoesAcao}</td>
+              </tr>
+            `;
           });
+
           tbody.innerHTML = html;
-        } else tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-muted fw-bold">Nenhum registro encontrado.</td></tr>`;
-      } catch (err) { tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-danger fw-bold"><i class="fas fa-wifi"></i> Erro de conexão com o banco de dados.</td></tr>`; }
+        } else {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted fw-bold">Nenhum registro encontrado.</td></tr>`;
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-danger fw-bold"><i class="fas fa-wifi"></i> Erro de conexão com o banco de dados.</td></tr>`;
+      }
     }
   </script>
 </body>
