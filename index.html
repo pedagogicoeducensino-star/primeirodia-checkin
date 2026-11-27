@@ -6,17 +6,177 @@
   <title>Triagem e Check-in Educ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root { --escola-laranja: #ff6b00; --escola-ouro: #d4af37; --escola-cinza-claro: #f4f5f7; --escola-cinza-escuro: #4a4a4a; }
-    body { background-color: var(--escola-cinza-claro); font-family: 'Jost', sans-serif; padding: 20px 12px; }
+    :root {
+      --escola-laranja: #ff6b00;
+      --escola-laranja-escuro: #e05600;
+      --escola-ouro: #d4af37;
+      --escola-creme: #fffdf5;
+      --escola-cinza-claro: #f4f5f7;
+      --escola-cinza-escuro: #3d3d3d;
+    }
+
+    body {
+      background-color: var(--escola-cinza-claro);
+      font-family: 'Jost', sans-serif;
+      padding: 20px 12px;
+      color: var(--escola-cinza-escuro);
+    }
+
     .oculto { display: none !important; }
 
-    .card-ui { max-width: 1200px; margin: auto; background: #ffffff; padding: 25px; border-radius: 12px; border-top: 5px solid var(--escola-laranja); box-shadow: 0 8px 25px rgba(0,0,0,0.08); margin-bottom: 25px; }
+    .card-ui {
+      max-width: 1200px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      border-top: 5px solid var(--escola-laranja);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+      margin-bottom: 25px;
+    }
     .card-tabela { max-width: 1450px; }
-    .card-login { max-width: 400px; margin: 15vh auto; }
 
+    /* --- NOVA TELA DE LOGIN --- */
+    .login-wrapper {
+      min-height: calc(100vh - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-login-modern {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.12);
+      animation: fadeIn 0.35s ease-out;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #ff6b00 0%, #ff8c24 60%, #d4af37 100%);
+      padding: 32px 25px 28px;
+      text-align: center;
+      color: #ffffff;
+      position: relative;
+    }
+    .login-icon-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .login-body {
+      padding: 28px 30px 32px;
+      background: #ffffff;
+    }
+    .modo-acesso-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f2f3f5;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+    .modo-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #666;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .modo-tab:hover { color: #222; }
+    .modo-tab.ativo {
+      background: #ffffff;
+      color: var(--escola-laranja);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .modo-tab.ativo.modo-cgd {
+      color: #212529;
+    }
+    .senha-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .senha-input-group .icone-esq {
+      position: absolute;
+      left: 15px;
+      color: #999;
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .senha-input-group input {
+      padding: 13px 45px 13px 42px;
+      font-size: 16px;
+      border-radius: 11px;
+      border: 1.5px solid #e0e0e0;
+      background: #fafafa;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .senha-input-group input:focus {
+      background: #ffffff;
+      border-color: var(--escola-laranja);
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.14);
+      outline: none;
+    }
+    .btn-toggle-senha {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #888;
+      padding: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn-toggle-senha:hover { color: var(--escola-laranja); }
+    .btn-login-submit {
+      width: 100%;
+      padding: 13px;
+      border-radius: 11px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff7b1c, #e65c00);
+      box-shadow: 0 6px 18px rgba(230, 92, 0, 0.28);
+      transition: all 0.2s;
+    }
+    .btn-login-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(230, 92, 0, 0.36);
+      color: #ffffff;
+    }
+    .btn-login-submit.btn-modo-cgd {
+      background: linear-gradient(135deg, #343a40, #1a1d20);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* --- BOTÕES E FORMULÁRIOS GERAIS --- */
     .btn-theme-primary { background: linear-gradient(145deg, #ff8226, #e65c00); color: #fff; border: none; font-weight: 600; transition: 0.2s; }
     .btn-theme-primary:hover { transform: translateY(-2px); color: #fff; box-shadow: 0 4px 12px rgba(230, 92, 0, 0.3); }
 
@@ -24,7 +184,7 @@
     .progress { height: 18px; border-radius: 10px; }
     .progress-bar { background: linear-gradient(90deg, #ff8226, #d4af37); font-weight: bold; font-size: 12px; transition: width 0.4s ease; }
 
-    .form-control, .form-select { border-color: #ddd; padding: 10px 15px; border-radius: 6px; }
+    .form-control, .form-select { border-color: #ddd; padding: 10px 15px; border-radius: 8px; }
     .form-control:focus, .form-select:focus { border-color: var(--escola-laranja); box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15); }
 
     .section-title { font-weight: 700; color: var(--escola-laranja); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 20px; font-size: 1.2rem; }
@@ -44,12 +204,67 @@
     .aviso-cgd { color: #dc3545; font-size: 12px; font-weight: bold; margin-top: 8px; background: #fff0f0; padding: 5px 8px; border-radius: 4px; border-left: 3px solid #dc3545; }
     .report-box { background: #f8f9fa; border: 1px dashed var(--escola-laranja); font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 14.5px; line-height: 1.6; color: #333; padding: 20px; border-radius: 8px; white-space: pre-wrap; text-align: justify; }
 
-    .tabela-scroll { max-height: 600px; overflow-y: auto; }
-    .table-ui th { background-color: #f8f9fa; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; color: #555; position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.05); white-space: nowrap; }
-    .table-ui td { vertical-align: middle; }
-    .acoes-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
-    .btn-acao { padding: 5px 10px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    /* --- TABELA E ÍCONES DE AÇÃO COMPACTOS --- */
+    .tabela-scroll { max-height: 620px; overflow-y: auto; }
+    .table-ui th {
+      background-color: #f8f9fa;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #666;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      white-space: nowrap;
+      padding: 13px 12px;
+    }
+    .table-ui td {
+      vertical-align: middle;
+      padding: 13px 12px;
+    }
 
+    .acoes-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+    .btn-icon-acao {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn-icon-acao:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+    }
+
+    .ico-ocorrencia { background: #eef1f5; color: #3b4654; border-color: #dce1e8; }
+    .ico-ocorrencia:hover { background: #495057; color: #ffffff; }
+
+    .ico-whatsapp { background: #e7f8ee; color: #198754; border-color: #bfe8cf; }
+    .ico-whatsapp:hover { background: #198754; color: #ffffff; }
+
+    .ico-atualizar { background: #e8f1ff; color: #0d6efd; border-color: #bfd7ff; }
+    .ico-atualizar:hover { background: #0d6efd; color: #ffffff; }
+
+    .ico-resolver { background: #fff8e6; color: #b77900; border-color: #f5dc99; }
+    .ico-resolver:hover { background: #198754; color: #ffffff; border-color: #198754; }
+
+    .ico-excluir { background: #ffecee; color: #dc3545; border-color: #f8c6cc; }
+    .ico-excluir:hover { background: #dc3545; color: #ffffff; }
+
+    /* --- MODAIS --- */
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(3px); padding: 15px; }
     .modal-custom { background: #fff; width: 100%; max-width: 480px; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-top: 6px solid var(--escola-laranja); animation: fadeIn 0.3s ease-out; max-height: 90vh; overflow-y: auto; }
@@ -74,15 +289,44 @@
     </div>
   </div>
 
-  <!-- TELA DE LOGIN -->
-  <div id="telaLogin" class="card-ui card-login text-center">
-    <i class="fas fa-id-badge mb-3" style="font-size: 50px; color: var(--escola-laranja);"></i>
-    <h4 class="fw-bold text-dark mb-4">Sistema de Check-in e Triagem</h4>
-    <label class="text-start w-100 fw-bold mb-1 small text-muted">Senha de Acesso</label>
-    <input type="password" id="inputSenha" class="form-control text-center mb-4 fs-5 py-2" placeholder="Digite sua senha de acesso" onkeypress="if(event.key==='Enter') processarLogin('colaborador')">
-    <div class="d-grid gap-2">
-      <button class="btn btn-theme-primary py-2 fs-6" onclick="processarLogin('colaborador')"><i class="fas fa-user-edit me-2"></i> Entrar na Triagem</button>
-      <button class="btn btn-dark py-2 fs-6" onclick="processarLogin('cgd')"><i class="fas fa-user-shield me-2"></i> Entrar na Área Restrita</button>
+  <!-- TELA DE LOGIN MODERNA -->
+  <div id="telaLogin" class="login-wrapper">
+    <div class="card-login-modern">
+      <div class="login-header">
+        <div class="login-icon-badge">
+          <i class="fas fa-user-check"></i>
+        </div>
+        <h4 class="fw-bold m-0" style="letter-spacing: 0.3px;">Check-in & Triagem</h4>
+        <small style="opacity: 0.92; font-size: 13.5px;">Educ Centro de Ensino</small>
+      </div>
+
+      <form class="login-body" onsubmit="event.preventDefault(); processarLogin();">
+        <div class="modo-acesso-tabs" role="tablist">
+          <button type="button" id="tabColaborador" class="modo-tab ativo" onclick="selecionarModoLogin('colaborador')">
+            <i class="fas fa-user-edit"></i> Triagem
+          </button>
+          <button type="button" id="tabCgd" class="modo-tab" onclick="selecionarModoLogin('cgd')">
+            <i class="fas fa-user-shield"></i> Área Restrita
+          </button>
+        </div>
+
+        <label for="inputSenha" class="fw-bold mb-2 small text-muted d-flex justify-content-between">
+          <span>SENHA DE ACESSO</span>
+          <span class="text-muted fw-normal"><i class="fas fa-keyboard me-1"></i> Pressione Enter</span>
+        </label>
+
+        <div class="senha-input-group mb-4">
+          <i class="fas fa-lock icone-esq"></i>
+          <input type="password" id="inputSenha" placeholder="Digite sua senha..." autocomplete="current-password" autofocus>
+          <button type="button" class="btn-toggle-senha" onclick="alternarVisibilidadeSenha()" tabindex="-1" title="Mostrar ou ocultar senha">
+            <i id="iconeOlhoSenha" class="fas fa-eye"></i>
+          </button>
+        </div>
+
+        <button type="submit" id="btnSubmitLogin" class="btn-login-submit">
+          <i class="fas fa-sign-in-alt me-2"></i> Entrar na Triagem
+        </button>
+      </form>
     </div>
   </div>
 
@@ -94,7 +338,7 @@
     <button class="btn btn-outline-danger px-4 fw-bold" onclick="sair()"><i class="fas fa-sign-out-alt me-1"></i> Sair do Sistema</button>
   </div>
 
-  <!-- TABELA DE HISTÓRICO AMPLIADA -->
+  <!-- TABELA DE HISTÓRICO -->
   <div id="tabelaHistorico" class="card-ui card-tabela oculto">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 border-bottom pb-3">
       <h5 class="fw-bold m-0"><i class="fas fa-history me-2"></i> Histórico das Triagens</h5>
@@ -109,11 +353,11 @@
         <thead>
           <tr>
             <th style="width: 11%;">Data</th>
-            <th style="width: 12%;">Colaborador</th>
-            <th style="width: 22%;">Aluno</th>
-            <th style="width: 10%;">Matrícula</th>
-            <th style="width: 16%;" class="text-center">Status</th>
-            <th style="width: 29%;">Ações</th>
+            <th style="width: 13%;">Colaborador</th>
+            <th style="width: 26%;">Aluno</th>
+            <th style="width: 11%;">Matrícula</th>
+            <th style="width: 19%;" class="text-center">Status</th>
+            <th style="width: 20%;" class="text-center">Ações</th>
           </tr>
         </thead>
         <tbody id="corpoTabela">
@@ -239,6 +483,7 @@
     </div></div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxwJr9oBpazUxSZYU7Lg9u2M-qGqhNSj33MaCOuTvXMWbGHBf6OE_lBjigNK7FtbGeb/exec";
 
@@ -264,6 +509,7 @@
     const usuariosPermitidos = { "06082007": "Lorena", "300820092795": "Daniel", "223516": "Tysson", "30082008": "Maria Clara" };
     const adminsPermitidos = { "1312892099": "Davi", "031792": "Wesley Luiz" };
 
+    let modoLoginSelecionado = "colaborador";
     let atendenteLogado = "";
     let isCGD = false;
     let relatorioFinalCompilado = "";
@@ -314,8 +560,148 @@
         atendenteLogado = localStorage.getItem('nomeEduc');
         isCGD = (localStorage.getItem('isCGDEduc') === 'true');
         restaurarSessao();
+      } else {
+        document.getElementById('inputSenha').focus();
       }
     };
+
+    // --- ATALHOS DE TECLADO GLOBAIS (ENTER E ESC) ---
+    document.addEventListener('keydown', function(e) {
+      const modalAlerta = document.getElementById('modalAlerta');
+      const modalDevolutiva = document.getElementById('modalDevolutiva');
+
+      // Se modal de alerta estiver aberto
+      if (!modalAlerta.classList.contains('oculto')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          fecharAlerta();
+        } else if (e.key === 'Enter' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') {
+          const btnPrincipal = document.querySelector('#botoesAlerta button.btn-theme-primary, #botoesAlerta button.btn-danger');
+          if (btnPrincipal) {
+            e.preventDefault();
+            btnPrincipal.click();
+          }
+        }
+        return;
+      }
+
+      // Se modal de devolutiva estiver aberto
+      if (modalDevolutiva.style.display === 'flex') {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          fecharModais();
+        } else if (e.key === 'Enter' && e.ctrlKey) {
+          e.preventDefault();
+          salvarDevolutiva();
+        }
+      }
+    });
+
+    // --- CONTROLES DA NOVA TELA DE LOGIN ---
+    function selecionarModoLogin(modo) {
+      modoLoginSelecionado = modo;
+      const tabColab = document.getElementById('tabColaborador');
+      const tabCgd = document.getElementById('tabCgd');
+      const btnSubmit = document.getElementById('btnSubmitLogin');
+
+      if (modo === 'cgd') {
+        tabColab.classList.remove('ativo');
+        tabCgd.classList.add('ativo', 'modo-cgd');
+        btnSubmit.classList.add('btn-modo-cgd');
+        btnSubmit.innerHTML = '<i class="fas fa-user-shield me-2"></i> Entrar na Área Restrita';
+      } else {
+        tabCgd.classList.remove('ativo', 'modo-cgd');
+        tabColab.classList.add('ativo');
+        btnSubmit.classList.remove('btn-modo-cgd');
+        btnSubmit.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Entrar na Triagem';
+      }
+      document.getElementById('inputSenha').focus();
+    }
+
+    function alternarVisibilidadeSenha() {
+      const input = document.getElementById('inputSenha');
+      const icone = document.getElementById('iconeOlhoSenha');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icone.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icone.className = 'fas fa-eye';
+      }
+      input.focus();
+    }
+
+    function processarLogin() {
+      let senha = document.getElementById('inputSenha').value.trim();
+      if (!senha) {
+        mostrarAlertaPersonalizado("Campo Vazio", "Digite sua senha de acesso para continuar.", "aviso");
+        return;
+      }
+      let nomeColab = usuariosPermitidos[senha];
+      let nomeAdmin = adminsPermitidos[senha];
+
+      if (modoLoginSelecionado === 'cgd') {
+        if (nomeAdmin) {
+          isCGD = true;
+          atendenteLogado = nomeAdmin;
+          salvarSessao();
+          restaurarSessao();
+        } else {
+          mostrarAlertaPersonalizado("Acesso Negado", "Esta senha não possui permissão para a Área Restrita (CGD).", "erro");
+        }
+      } else {
+        if (nomeAdmin || nomeColab) {
+          isCGD = false;
+          atendenteLogado = nomeAdmin || nomeColab;
+          salvarSessao();
+          restaurarSessao();
+        } else {
+          mostrarAlertaPersonalizado("Acesso Negado", "Senha inválida. Verifique e tente novamente.", "erro");
+        }
+      }
+    }
+
+    function salvarSessao() {
+      localStorage.setItem('logadoEduc', 'true');
+      localStorage.setItem('nomeEduc', atendenteLogado);
+      localStorage.setItem('isCGDEduc', isCGD);
+    }
+
+    function restaurarSessao() {
+      document.getElementById("telaLogin").classList.add("oculto");
+      document.getElementById("painelUsuario").classList.remove("oculto");
+      document.getElementById("tabelaHistorico").classList.remove("oculto");
+
+      if (isCGD) {
+        document.getElementById("lblIdentificacao").innerHTML = "Coordenação: <strong class='text-danger'>" + atendenteLogado + "</strong>";
+      } else {
+        document.getElementById("lblIdentificacao").innerHTML = "Colaborador(a): <strong style='color:var(--escola-laranja);'>" + atendenteLogado + "</strong>";
+      }
+
+      buscarHistorico();
+    }
+
+    function sair() {
+      localStorage.removeItem('logadoEduc');
+      localStorage.removeItem('nomeEduc');
+      localStorage.removeItem('isCGDEduc');
+      location.reload();
+    }
+
+    // --- TOOLTIPS BOOTSTRAP ---
+    function limparTooltips() {
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+        const inst = bootstrap.Tooltip.getInstance(el);
+        if (inst) inst.dispose();
+      });
+    }
+
+    function ativarTooltips() {
+      limparTooltips();
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+        new bootstrap.Tooltip(el, { trigger: 'hover' });
+      });
+    }
 
     function formatarListaNatural(itens) {
       if (itens.length === 0) return "";
@@ -346,7 +732,7 @@
       let matLimpa = mat.trim();
       if (linhaEmEdicao !== null && matLimpa === matriculaOriginalEdicao) return;
       if (matriculasCadastradas.includes(matLimpa)) {
-        mostrarAlertaPersonalizado("Matrícula já Cadastrada!", "O aluno com a matrícula <b>" + matLimpa + "</b> já possui uma triagem no histórico. Caso precise ajustar, use o botão <b>Atualizar</b> na tabela.", "aviso");
+        mostrarAlertaPersonalizado("Matrícula já Cadastrada!", "O aluno com a matrícula <b>" + matLimpa + "</b> já possui uma triagem no histórico. Caso precise ajustar, use o ícone de <b>Atualizar</b> na tabela.", "aviso");
         document.getElementById('cMatricula').value = "";
       }
     }
@@ -388,6 +774,7 @@
     }
 
     function mostrarAlertaPersonalizado(titulo, mensagem, tipoIcone, textoBotao = "Entendi", acaoSecundaria = null, largura = "480px") {
+      limparTooltips();
       document.getElementById('modalCustomBox').style.maxWidth = largura;
       document.getElementById('modalAlerta').classList.remove('oculto');
       document.getElementById('tituloAlerta').innerText = titulo;
@@ -408,6 +795,7 @@
     }
 
     function mostrarConfirmacaoPersonalizada(titulo, mensagem, idLinha) {
+      limparTooltips();
       document.getElementById('modalCustomBox').style.maxWidth = '480px';
       document.getElementById('modalAlerta').classList.remove('oculto');
       document.getElementById('tituloAlerta').innerText = titulo;
@@ -419,49 +807,14 @@
     function fecharAlerta() {
       document.getElementById('modalAlerta').classList.add('oculto');
       document.getElementById('modalCustomBox').style.maxWidth = '480px';
-    }
-
-    function processarLogin(tipoBtn) {
-      let senha = document.getElementById('inputSenha').value.trim();
-      let nomeColab = usuariosPermitidos[senha];
-      let nomeAdmin = adminsPermitidos[senha];
-      if (tipoBtn === 'cgd') {
-        if (nomeAdmin) { isCGD = true; atendenteLogado = nomeAdmin; salvarSessao(); restaurarSessao(); }
-        else mostrarAlertaPersonalizado("Acesso Negado", "Você não tem permissão para esta área.", "erro");
-      } else {
-        if (nomeAdmin || nomeColab) { isCGD = false; atendenteLogado = nomeAdmin || nomeColab; salvarSessao(); restaurarSessao(); }
-        else mostrarAlertaPersonalizado("Acesso Negado", "Senha inválida.", "erro");
+      ativarTooltips();
+      if (!document.getElementById('telaLogin').classList.contains('oculto')) {
+        document.getElementById('inputSenha').focus();
       }
-    }
-
-    function salvarSessao() {
-      localStorage.setItem('logadoEduc', 'true');
-      localStorage.setItem('nomeEduc', atendenteLogado);
-      localStorage.setItem('isCGDEduc', isCGD);
-    }
-
-    function restaurarSessao() {
-      document.getElementById("telaLogin").classList.add("oculto");
-      document.getElementById("painelUsuario").classList.remove("oculto");
-      document.getElementById("tabelaHistorico").classList.remove("oculto");
-
-      if (isCGD) {
-        document.getElementById("lblIdentificacao").innerHTML = "Coordenação: <strong class='text-danger'>" + atendenteLogado + "</strong>";
-      } else {
-        document.getElementById("lblIdentificacao").innerHTML = "Colaborador(a): <strong style='color:var(--escola-laranja);'>" + atendenteLogado + "</strong>";
-      }
-
-      buscarHistorico();
-    }
-
-    function sair() {
-      localStorage.removeItem('logadoEduc');
-      localStorage.removeItem('nomeEduc');
-      localStorage.removeItem('isCGDEduc');
-      location.reload();
     }
 
     function iniciarNovaTriagem() {
+      limparTooltips();
       linhaEmEdicao = null;
       matriculaOriginalEdicao = "";
       limparFormulario();
@@ -472,8 +825,8 @@
       avancarSemAlerta(1);
     }
 
-    // --- NOVA FUNÇÃO: EDITAR / ATUALIZAR CHECK-IN E OCORRÊNCIA ---
     window.editarTriagem = function(idR) {
+      limparTooltips();
       let reg = registrosCache[idR];
       if (!reg) return;
 
@@ -492,7 +845,6 @@
         document.getElementById('cEmail').value = d.cEmail || "";
         document.getElementById('chkAutorizacaoZap').checked = !!d.chkAutorizacaoZap;
 
-        // Preenche WhatsApps
         document.getElementById("containerZaps").innerHTML = "";
         if (d.zaps && d.zaps.length > 0) {
           d.zaps.forEach(z => adicionarCampoZap(z.numero, z.tipo));
@@ -500,7 +852,6 @@
           adicionarCampoZap();
         }
 
-        // Preenche Radios (Passo 1 e Passo 3)
         Object.keys(d).forEach(k => {
           if (k.startsWith("rad")) {
             let radio = document.querySelector(`input[name="${k}"][value="${d[k]}"]`);
@@ -511,12 +862,10 @@
           }
         });
 
-        // Preenche Checkboxes (Passo 2)
         checklistTarefas.forEach(t => {
           if (d[t.id] !== undefined) document.getElementById(t.id).checked = !!d[t.id];
         });
 
-        // Preenche Observações de divergência (Passo 3)
         const mapaObs = [
           { rad: "radDia", box: "obsDia", txt: "txtObsDia" },
           { rad: "radHorario", box: "obsHora", txt: "txtObsHora" },
@@ -547,6 +896,7 @@
       matriculaOriginalEdicao = "";
       document.getElementById("areaColaborador").classList.add("oculto");
       document.getElementById("tabelaHistorico").classList.remove("oculto");
+      ativarTooltips();
     }
 
     function limparFormulario() {
@@ -562,7 +912,7 @@
 
     function calcularProgresso() {
       let preenchidos = 0;
-      let total = perguntasDados.length + checklistTarefas.length + 1 + 5; // 9 dados + 6 checklist + 1 autorização + 5 validações
+      let total = perguntasDados.length + checklistTarefas.length + 1 + 5;
       perguntasDados.forEach(p => { if (document.querySelector(`input[name="${p.id}"]:checked`)) preenchidos++; });
       if (document.getElementById('chkAutorizacaoZap').checked) preenchidos++;
       checklistTarefas.forEach(t => { if (document.getElementById(t.id).checked) preenchidos++; });
@@ -630,7 +980,6 @@
       let nome = document.getElementById('cNome').value.trim() || "não informado";
       let curso = document.getElementById('cCurso').value || "não informado";
 
-      // 1. Conferência cadastral
       let cadIncorretos = [];
       let cadNaoVerificados = [];
       perguntasDados.forEach(p => {
@@ -655,7 +1004,6 @@
         p1 += `Durante a verificação, ${frasesCad.join("; além disso, ")}. Os demais dados conferidos estavam de acordo com os registros.`;
       }
 
-      // 2. Protocolo de acolhimento
       let pendenciasProt = [];
       checklistTarefas.forEach(t => {
         if (!document.getElementById(t.id).checked) pendenciasProt.push(t.texto);
@@ -671,7 +1019,6 @@
         p2 = `Quanto ao protocolo de acolhimento, a maior parte dos procedimentos foi realizada, ficando pendente apenas ${plural}: ${formatarListaNatural(pendenciasProt)}.`;
       }
 
-      // 3. Validação acadêmica, pós-venda e cuidados especiais
       let acadOk = [];
       let acadDivergencias = [];
       let acadNaoConf = [];
@@ -746,7 +1093,6 @@
         p3 = blocosP3.join(" ");
       }
 
-      // 4. Encerramento
       let totalPendencias = cadIncorretos.length + cadNaoVerificados.length + pendenciasProt.length + acadDivergencias.length + acadNaoConf.length + (temPos ? 1 : 0) + (posEmBranco ? 1 : 0) + (temCuid ? 1 : 0) + (cuidEmBranco ? 1 : 0);
       let p4 = "";
 
@@ -891,9 +1237,11 @@
 
     // --- DEVOLUTIVA (RESOLVER OCORRÊNCIA) ---
     window.abrirDevolutiva = function(linha) {
+      limparTooltips();
       document.getElementById('linhaAlvoDevolutiva').value = linha;
       document.getElementById('txtDevolutiva').value = "";
       document.getElementById('modalDevolutiva').style.display = 'flex';
+      setTimeout(() => document.getElementById('txtDevolutiva').focus(), 100);
     };
 
     window.salvarDevolutiva = async function() {
@@ -901,6 +1249,7 @@
       let devolutiva = document.getElementById('txtDevolutiva').value.trim();
       if (!devolutiva) { mostrarAlertaPersonalizado("Campo Obrigatório", "Digite a resolução.", "aviso"); return; }
       fecharModais();
+      limparTooltips();
       document.getElementById("corpoTabela").innerHTML = `<tr><td colspan="6" class="text-center py-5"><i class="fas fa-spinner fa-spin fs-2 text-success"></i><br>Atualizando...</td></tr>`;
       try {
         await fetch(API_URL, { method: 'POST', body: JSON.stringify({ acao: "atualizar_status", linha: parseInt(linha), status: "RESOLVIDO", devolutiva: devolutiva }) });
@@ -918,6 +1267,7 @@
 
     window.executarExclusao = async function(linha) {
       fecharAlerta();
+      limparTooltips();
       document.getElementById("corpoTabela").innerHTML = `<tr><td colspan="6" class="text-center py-5"><i class="fas fa-spinner fa-spin fs-2 text-danger mb-3"></i><br>Deletando registro...</td></tr>`;
       try {
         let resp = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ acao: "excluir_ocorrencia", linha: parseInt(linha) }) });
@@ -930,7 +1280,10 @@
       }
     };
 
-    window.fecharModais = function() { document.getElementById('modalDevolutiva').style.display = 'none'; };
+    window.fecharModais = function() {
+      document.getElementById('modalDevolutiva').style.display = 'none';
+      ativarTooltips();
+    };
 
     function formatarData(dStr) {
       if (!dStr) return "";
@@ -954,6 +1307,7 @@
 
     // --- CARREGAMENTO DA TABELA ---
     async function buscarHistorico() {
+      limparTooltips();
       const tbody = document.getElementById("corpoTabela");
       tbody.innerHTML = `<tr><td colspan="6" class="py-5 text-center"><i class="fas fa-spinner fa-spin fs-2 text-warning mb-3"></i><br>Carregando registros...</td></tr>`;
 
@@ -1006,24 +1360,24 @@
             let podeGerenciar = (isCGD || atendOriginal === atendenteLogado);
 
             let botoesAcao = `
-              <div class="acoes-grid">
-                <button class="btn btn-sm btn-secondary btn-acao shadow-sm" onclick="mostrarRelatorioCompleto(${idR})" title="Visualizar e copiar ocorrência">
-                  <i class="fas fa-file-alt"></i> Ocorrência
+              <div class="acoes-icons">
+                <button type="button" class="btn-icon-acao ico-ocorrencia" onclick="mostrarRelatorioCompleto(${idR})" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver e copiar ocorrência">
+                  <i class="fas fa-file-alt"></i>
                 </button>
-                <button class="btn btn-sm btn-success btn-acao shadow-sm" onclick="mostrarBoasVindas(${idR})" title="Reenviar ou copiar mensagem de boas-vindas">
-                  <i class="fab fa-whatsapp"></i> Boas-Vindas
+                <button type="button" class="btn-icon-acao ico-whatsapp" onclick="mostrarBoasVindas(${idR})" data-bs-toggle="tooltip" data-bs-placement="top" title="Boas-vindas no WhatsApp">
+                  <i class="fab fa-whatsapp"></i>
                 </button>
                 ${podeGerenciar ? `
-                  <button class="btn btn-sm btn-primary btn-acao shadow-sm" onclick="editarTriagem(${idR})" title="Editar check-in e atualizar ocorrência">
-                    <i class="fas fa-sync-alt"></i> Atualizar
+                  <button type="button" class="btn-icon-acao ico-atualizar" onclick="editarTriagem(${idR})" data-bs-toggle="tooltip" data-bs-placement="top" title="Atualizar check-in e ocorrência">
+                    <i class="fas fa-sync-alt"></i>
                   </button>
                   ${(statusCGD === "PENDENTE" && !isPerfeita) ? `
-                    <button class="btn btn-sm btn-outline-success btn-acao shadow-sm" onclick="abrirDevolutiva(${idR})" title="Marcar pendência como resolvida">
-                      <i class="fas fa-check-double"></i> Resolver
+                    <button type="button" class="btn-icon-acao ico-resolver" onclick="abrirDevolutiva(${idR})" data-bs-toggle="tooltip" data-bs-placement="top" title="Resolver pendência">
+                      <i class="fas fa-check-double"></i>
                     </button>
                   ` : ''}
-                  <button class="btn btn-sm btn-outline-danger btn-acao shadow-sm" onclick="excluirTriagem(${idR})" title="Excluir registro">
-                    <i class="fas fa-trash"></i> Excluir
+                  <button type="button" class="btn-icon-acao ico-excluir" onclick="excluirTriagem(${idR})" data-bs-toggle="tooltip" data-bs-placement="top" title="Excluir registro">
+                    <i class="fas fa-trash-alt"></i>
                   </button>
                 ` : ''}
               </div>
@@ -1039,12 +1393,13 @@
                 </td>
                 <td><span class="badge bg-light text-dark border fw-bold px-2 py-1" style="font-size: 13.5px;">${matricula}</span></td>
                 <td class="text-center">${badge}${devHtml}</td>
-                <td>${botoesAcao}</td>
+                <td class="text-center">${botoesAcao}</td>
               </tr>
             `;
           });
 
           tbody.innerHTML = html;
+          ativarTooltips();
         } else {
           tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted fw-bold">Nenhum registro encontrado.</td></tr>`;
         }
